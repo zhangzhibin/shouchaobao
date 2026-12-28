@@ -1,6 +1,6 @@
 # 示范案例与成品图解（Examples）
 
-本目录收录了使用 [shouchaobao-poster](../.agents/skills/shouchaobao-poster/SKILL.md) 工作流完整落地的三个跨题材中文手抄报案例（覆盖 72 DPI 展板与 300 DPI 校园黑板报 A4 打印）。每个案例自包含 `spec.md`、`review.md`、`assets/`、`output/` 及该案例专用的定制脚本 `scripts/`，与核心通用 Skill 完全解耦。
+本目录收录了使用 [shouchaobao-poster](../.agents/skills/shouchaobao-poster/SKILL.md) 工作流完整落地的四个跨题材中文手抄报案例（覆盖 72 DPI 展板与 300 DPI 校园黑板报 A4 打印）。每个案例自包含 `spec.md`、`review.md`、`assets/`、`output/` 及该案例专用的定制脚本 `scripts/`，与核心通用 Skill 完全解耦。
 
 > 想快速看这两个案例里踩过的所有坑与通用答疑，直接看 [常见问题（FAQ）与实战案例避坑复盘](../.agents/skills/shouchaobao-poster/references/faq.md)。
 
@@ -108,3 +108,22 @@
 **程序修图边界反例（200% 放大实拍：硬多边形强切粘连部件导致手柄连接处出现蓝色尖刺与断口）：**
 
 ![程序硬切粘连部件导致抠图毛刺与断口反例](./showcase/pitfall-programmatic-cutout-bug.jpg)
+
+---
+
+## 示例 4：小学四年级「科技报国 · 致敬科学家」（`tech-patriotism/`）
+
+- **目录**：[tech-patriotism/](./tech-patriotism/)
+- **规范、提示词与复盘**：[spec.md](./tech-patriotism/spec.md) ｜ [prompts-doubao.md](./tech-patriotism/prompts-doubao.md) ｜ [review.md](./tech-patriotism/review.md)
+- **示范要点**：
+  - 全流程实测 Skill 新增的**模板 5「2D 印刷级电子平面设计稿三层描述法」**（`2×2` 科学家榜样卡片：钱学森、袁隆平、屠呦呦、南仁东 + 底部少年立志宣言，纯展示无署名栏，约 130 字）；
+  - 保留 **Nano Banana 原图（`864×1152`）** 与 **豆包原图（`1500×2000`）** 未改图原貌做跨模型对照：直观呈现「原生清晰度/彩铅质感」与「纯白直出/零错字（抓出豆包底行 `报酬祖国` 错字）」的真实权衡。
+
+**同用模板 5 跨模型原图实测对比（Nano Banana vs 豆包，含 100% 人物细节与错字审校）：**
+
+![Nano Banana 与豆包科技报国原图对比](./showcase/compare-tech-nb-vs-doubao.jpg)
+
+- **文件索引**：
+  - 竖版 A4 纯白底 300 DPI 直打成品（Nano Banana 零错字版，`2480 × 3508 px`，外圈 4% 严格纯白 `100.0%`）：[tech-patriotism-a4-300dpi.jpg](./tech-patriotism/output/tech-patriotism-a4-300dpi.jpg)
+  - Nano Banana 模板 5 原图（`864 × 1152`，外圈均值 `254.7`、0 错字）：[nano-banana-scientists-full.jpg](./tech-patriotism/assets/nano-banana-scientists-full.jpg)
+  - 豆包 模板 5 原图（`1500 × 2000`，高分彩铅传神；外圈均值 `245.8` 需漂白，底行含 1 处错字 `报酬祖国`）：[doubao-scientists-v1.jpg](./tech-patriotism/assets/doubao-scientists-v1.jpg)

@@ -73,11 +73,12 @@ scripts/                                   # 仓库根目录快捷 CLI 入口（
 ├── audit_crops.py
 └── export_kt.py
 
-examples/                                  # 三个跨题材完整示范案例（见 examples/README.md）
+examples/                                  # 四个跨题材完整示范案例（见 examples/README.md）
 ├── README.md
 ├── hainan-volcanic-house/                 # 示例 1：海南火山石古民居（模式 B：局部精修与超清文字重制）
 ├── hainan-li-boat-house/                  # 示例 2：海南黎族船型屋（模式 A：图文分离三维对齐 + 模式 C：原地精修）
-└── sports/                                # 示例 3：小学四年级黑板报·健康运动跳绳（校园活力风 · 竖版 A4 300 DPI 纯本地矢量管线）
+├── sports/                                # 示例 3：小学四年级黑板报·健康运动跳绳（竖版 A4 300 DPI 跨模型对比与纯白直打）
+└── tech-patriotism/                       # 示例 4：小学四年级·科技报国致敬科学家（模板 5 2D印刷格式 · Nano Banana vs 豆包原图实测）
 ```
 
 ---
@@ -194,14 +195,19 @@ cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
 
 ![Nano Banana 与豆包 v2 A4 300DPI 100% 清晰度实测对比](examples/showcase/compare-nb-vs-doubao-100pct.jpg)
 
+**⑨ 模板 5「2D 印刷格式描述」跨模型原图实测（科技报国：Nano Banana 极白零错字 vs 豆包 3× 像素传神彩铅与 1 处「报酬」错字）**
+
+![Nano Banana 与豆包科技报国原图对比](examples/showcase/compare-tech-nb-vs-doubao.jpg)
+
 ---
 
 ## 五、完整示例索引（`examples/`）
 
-仓库内置三个覆盖不同题材、画幅与创作方式的实战示范案例，更多过程素材与分步图解详见 [examples/README.md](examples/README.md)：
+仓库内置四个覆盖不同题材、画幅与创作方式的实战示范案例，更多过程素材与分步图解详见 [examples/README.md](examples/README.md)：
 
 | 示例目录 | 主题 | 示范模式与规格 | 推荐印刷成品 |
 | --- | --- | --- | --- |
 | [examples/hainan-volcanic-house/](examples/hainan-volcanic-house/) | 海南火山石古民居 | 模式 B（已有成图局部移植山墙 + 全量小字超清矢量重制 · KT 板 72 DPI） | `output/hainan-huoshanshi-v4-hd-80x60cm-72dpi.jpg` |
 | [examples/hainan-li-boat-house/](examples/hainan-li-boat-house/) | 海南黎族船型屋 | 模式 A（纯白底手绘 + 程序平面图 + 三维对齐）+ 模式 C（豆包图第 3 档原地精修 · KT 板 72 DPI） | `output/hainan-chuanxingwu-80x60cm-72dpi.jpg`、`output/hainan-chuanxingwu-gaojiao-zhongzhu-80x60cm-72dpi.jpg` |
 | [examples/sports/](examples/sports/) | 小学四年级 · 健康运动（跳绳） | 统一童趣手绘频道 · 纯白底 A4 `300 DPI` 跨模型直出实测（附纯本地 SVG 备用版与硬切反例） | `output/jump-rope-doubao-v2-print-a4-300dpi.jpg`、`output/jump-rope-nano-banana-print-a4-300dpi.jpg` |
+| [examples/tech-patriotism/](examples/tech-patriotism/) | 小学四年级 · 科技报国（致敬科学家） | 模板 5「2D 印刷格式」实测 · `2×2` 科学家卡片 + Nano Banana vs 豆包原图对照（竖版 A4 `300 DPI`） | `output/tech-patriotism-a4-300dpi.jpg`（另存档 `assets/doubao-scientists-v1.jpg` 原图对照） |
