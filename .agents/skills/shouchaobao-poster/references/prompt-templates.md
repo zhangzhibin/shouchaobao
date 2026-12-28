@@ -75,3 +75,32 @@ CRITICAL PROHIBITIONS: ZERO text, ZERO borders, ZERO frames. Fill each half clea
 1. LEFT HALF — <替换卡片 A 的准确画面>
 2. RIGHT HALF — <替换卡片 B 的准确画面>
 ```
+
+---
+
+## 模板 5：统一童趣手绘整图直出（专业 2D 印刷格式「三层描述法」，适配 A4 纯白直打）
+
+适用于**校园活力 / 儿童科普频道**（希望整图画风与手写字完全统一，且避免 AI 画成“带桌面、暗角或泛黄纸纹的手抄报照片”）。核心技巧是**删掉「手抄报 / 纸张 / 素描纸 / 扫描件」等物理媒介词**，把「数字画布载体」和「内部手绘笔触」拆开定义：
+
+```text
+Generate a vertical 3:4 image formatted as a **flat 2D print-ready digital graphic design layout** (or: **print-ready children's educational magazine editorial page / printable digital worksheet**, exported directly as a clean RGB print PDF — NOT a photograph or scan of physical paper).
+
+LAYER 1 — CANVAS & MEDIUM EXCLUSION (CRITICAL):
+- Background: 100% uniform, flat, solid pure digital white (#FFFFFF / RGB 255,255,255) from edge to edge.
+- STRICTLY ZERO paper grain, ZERO fiber texture, ZERO warm/cream tint, ZERO vignette, ZERO ambient lighting, ZERO desk/tabletop, ZERO mockup, ZERO cast shadows, ZERO outer page border.
+
+LAYER 2 — ARTWORK STROKE STYLE (LIMITED TO DRAWN ELEMENTS ONLY):
+- Apply warm hand-drawn colored-pencil and marker storybook illustration texture ONLY inside the drawn outlines, characters, frames, and spot icons.
+- Keep all negative-space background and text-card interiors completely crisp, untextured pure #FFFFFF white.
+
+LAYER 3 — LAYOUT & EXACT VERBATIM CHINESE COPY:
+1. Top centered playful bubble title: 「<主标题>」
+2. Content cards with organic hand-drawn colored double-line frames (pure #FFFFFF interior) and thin light-grey ruled lines, containing exact verbatim Chinese text (wrap cleanly at punctuation, ZERO typos, ZERO duplicated lines):
+   - <逐行粘贴定稿中文文案>
+3. Hero spot illustration (isolated cleanly inside the page, never bleeding off the canvas edges):
+   - <主体人物/动作描述；对易画错的物理瞬态如跳绳，明确锁定唯一状态并严禁画第二根绳/闭合环>
+4. Bottom-right blank student metadata line (if needed for school homework):
+   班级：________   学号：______   姓名：________
+```
+
+> 导出提示：Gemini / Nano Banana 按此模板实测外圈均值可达 `RGB [254.5~254.7]`、色偏 `≤ 0.31`，家用打印机可直接打印无灰框；若使用豆包等偏向保留素描纸肌理的模型，导出 A4 时配合 `scripts/export_kt.py --dpi 300 --width-cm 21 --height-cm 29.7 --fit contain --pure-white` 即可跨模型 100% 锁死 `(255,255,255)`。

@@ -91,9 +91,9 @@
   - 摆脱复古做旧展板风，改用明亮童趣马克笔风格，并示范**零外部 AI 生图依赖的纯本地 Chrome W3C SVG + Pillow 300 DPI 矢量排版管线**；
   - 输出原生 `2480 × 3508 px`（`21.0 × 29.7 cm @ 300 DPI`）竖版 A4 真 RGB JPG，近距离贴黑板报清晰锐利。
 
-| 参考实拍起点（手涂色 A4 范例） | 豆包 v2 精修直打版（近看 A4 首选） | Nano Banana 一次直出直打版（零返工） |
+| 参考实拍起点（Gemini 直出 A4 打印范例） | 豆包 v2 精修直打版（近看 A4 首选） | Nano Banana 方案 A 一次直出直打版（零返工） |
 | :---: | :---: | :---: |
-| ![校园手涂色参考图](./sports/reference-running-a4.jpg) | ![豆包 v2 精修纯白底 A4 成品](./sports/output/jump-rope-doubao-v2-print-a4-300dpi.jpg) | ![Nano Banana 一次直出纯白底 A4 成品](./sports/output/jump-rope-nano-banana-print-a4-300dpi.jpg) |
+| ![Gemini 直出 A4 打印参考图](./sports/reference-running-a4.jpg) | ![豆包 v2 精修纯白底 A4 成品](./sports/output/jump-rope-doubao-v2-print-a4-300dpi.jpg) | ![Nano Banana 方案 A 一次直出纯白底 A4 成品](./sports/output/jump-rope-nano-banana-print-a4-300dpi.jpg) |
 
 **Nano Banana（原生 `864×1152`）vs 豆包 v2（原生 `1344×1792`）A4 300 DPI 1:1 原像素切片对比：**
 

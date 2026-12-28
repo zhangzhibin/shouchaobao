@@ -155,9 +155,9 @@ cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
 | ![海南黎族船型屋高脚中柱落地版成品](examples/hainan-li-boat-house/output/hainan-chuanxingwu-gaojiao-zhongzhu-80x60cm-72dpi.jpg) | ![原豆包船屋图第3档原地精修](examples/hainan-li-boat-house/output/chuanwu-doubao-fixed-16x9-72dpi.jpg) |
 | 模式 A 变体：高脚无窗、居中对开门、中柱穿梁落地对齐底柱 | 模式 C：原图不覆盖，修 8 处错字 + 3 条错引线 + 换 2 张错配小图 |
 
-| 示例 3 · 小学四年级黑板报「健康运动 · 跳绳」（竖版 A4 `300 DPI` 纯白直打） | 参考起点（手涂色 A4 实拍参考） |
+| 示例 3 · 小学四年级黑板报「健康运动 · 跳绳」（竖版 A4 `300 DPI` 纯白直打） | 参考起点（Gemini 直出 A4 打印实拍） |
 | :---: | :---: |
-| ![小学四年级跳绳竖版A4成品](examples/sports/output/jump-rope-doubao-v2-print-a4-300dpi.jpg) | ![校园手涂色参考图](examples/sports/reference-running-a4.jpg) |
+| ![小学四年级跳绳竖版A4成品](examples/sports/output/jump-rope-doubao-v2-print-a4-300dpi.jpg) | ![Gemini 直出 A4 打印参考图](examples/sports/reference-running-a4.jpg) |
 | 统一童趣手绘频道：豆包单绳整图 + 无痕删重复行 + `--pure-white` 严格纯白底，家用 A4 打印机零灰底直打 | 同步沉淀了纯本地矢量版与程序硬切反例，验证三大创作频道选型与 `300 DPI` 家用打印链路 |
 
 ### 2. 关键质检与避坑实拍对比（配合 [FAQ](.agents/skills/shouchaobao-poster/references/faq.md) 阅读）
