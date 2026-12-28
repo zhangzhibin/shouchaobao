@@ -199,6 +199,10 @@ cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
 
 ![Nano Banana 与豆包科技报国原图对比](examples/showcase/compare-tech-nb-vs-doubao.jpg)
 
+**⑩ 让 Nano Banana 学习豆包手绘彩铅风与手写字体实测（三图对照：彩铅手绘可迁移、楷体手写字存在模型先验边界）**
+
+![Nano Banana 学习豆包手绘风与手写字体三图对照](examples/showcase/compare-tech-style-transfer-3way.jpg)
+
 ---
 
 ## 五、完整示例索引（`examples/`）

@@ -123,7 +123,13 @@
 
 ![Nano Banana 与豆包科技报国原图对比](./showcase/compare-tech-nb-vs-doubao.jpg)
 
+**进阶实验：让 Nano Banana 学习豆包手绘彩铅风与手写字体（三图对照实录：NB 纯提示词 vs NB 跨题材风格参考 vs 豆包原图）：**
+
+![Nano Banana 学习豆包手绘风与手写字体三图对照](./showcase/compare-tech-style-transfer-3way.jpg)
+
 - **文件索引**：
   - 竖版 A4 纯白底 300 DPI 直打成品（Nano Banana 零错字版，`2480 × 3508 px`，外圈 4% 严格纯白 `100.0%`）：[tech-patriotism-a4-300dpi.jpg](./tech-patriotism/output/tech-patriotism-a4-300dpi.jpg)
   - Nano Banana 模板 5 原图（`864 × 1152`，外圈均值 `254.7`、0 错字）：[nano-banana-scientists-full.jpg](./tech-patriotism/assets/nano-banana-scientists-full.jpg)
-  - 豆包 模板 5 原图（`1500 × 2000`，高分彩铅传神；外圈均值 `245.8` 需漂白，底行含 1 处错字 `报酬祖国`）：[doubao-scientists-v1.jpg](./tech-patriotism/assets/doubao-scientists-v1.jpg)
+  - Nano Banana 风格迁移实验路线 A 原图（纯提示词 4 条笔触约束，零参考图）：[nb-style-exp-a-pure-prompt.jpg](./tech-patriotism/assets/nb-style-exp-a-pure-prompt.jpg)
+  - Nano Banana 风格迁移实验路线 B 原图（跨题材喂豆包《跳绳》图作风格参考）：[nb-style-exp-b-style-ref.jpg](./tech-patriotism/assets/nb-style-exp-b-style-ref.jpg)
+  - 豆包 模板 5 原图（`1500 × 2000`，高分彩铅传神 + 真楷体手写字；外圈均值 `245.8` 需漂白，底行含 1 处错字 `报酬祖国`）：[doubao-scientists-v1.jpg](./tech-patriotism/assets/doubao-scientists-v1.jpg)

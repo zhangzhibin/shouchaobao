@@ -90,7 +90,9 @@ LAYER 1 — CANVAS & MEDIUM EXCLUSION (CRITICAL):
 - STRICTLY ZERO paper grain, ZERO fiber texture, ZERO warm/cream tint, ZERO vignette, ZERO ambient lighting, ZERO desk/tabletop, ZERO mockup, ZERO cast shadows, ZERO outer page border.
 
 LAYER 2 — ARTWORK STROKE STYLE (LIMITED TO DRAWN ELEMENTS ONLY):
-- Apply warm hand-drawn colored-pencil and marker storybook illustration texture ONLY inside the drawn outlines, characters, frames, and spot icons.
+- Borders: loose, multi-pass hand-sketched colored-pencil borders (3-4 slightly overlapping imperfect strokes with varied hand pressure — NOT clean parallel vector double lines).
+- Characters & props: delicate fine graphite-pencil outlines (NOT thick uniform comic ink) shaded with visible directional diagonal colored-pencil hatching strictly inside the drawn shapes.
+- Title letters: hand-colored with visible diagonal crayon/colored-pencil strokes and subtle white dry-brush texture (NOT flat solid digital fills).
 - Keep all negative-space background and text-card interiors completely crisp, untextured pure #FFFFFF white.
 
 LAYER 3 — LAYOUT & EXACT VERBATIM CHINESE COPY:
