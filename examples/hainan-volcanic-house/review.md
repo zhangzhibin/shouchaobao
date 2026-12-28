@@ -1,7 +1,7 @@
 # v1 成图质检报告（`assets/v1-doubao.png`）
 
-- **核查对象**：[v1-doubao.png](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/assets/v1-doubao.png)（PNG，`2304 × 1728`，4:3 横版）
-- **核查依据**：[spec.md](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/spec.md)
+- **核查对象**：[v1-doubao.png](./assets/v1-doubao.png)（PNG，`2304 × 1728`，4:3 横版）
+- **核查依据**：[spec.md](./spec.md)
 - **证据说明**：以下问题均来自对成图画面的直接核对；关于“罗驿村人字形山墙”的具体垒砌形态，本项目中暂无实景参考图，修改前如需高度还原建议补一张实景照对照。
 
 ---
@@ -51,7 +51,7 @@
 
 ## 四、v2 混合精修与 KT 板导出验收（`assets/v2-final.png`）
 
-由于 AI 生图服务在二次修图时返回 `HTTP 503`（且首轮产出 `v2-ai-partial.jpg` 仅为 `1152 × 864`，分辨率为原图一半），最终采用**「原生 `2304 × 1728` 的 `v1-doubao.png` 母版 + 局部插画移植 + Pillow 高清中文矢量渲染」**的混合精修方案（脚本：[compose_hainan_v2.py](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/scripts/compose_hainan_v2.py)）。
+由于 AI 生图服务在二次修图时返回 `HTTP 503`（且首轮产出 `v2-ai-partial.jpg` 仅为 `1152 × 864`，分辨率为原图一半），最终采用**「原生 `2304 × 1728` 的 `v1-doubao.png` 母版 + 局部插画移植 + Pillow 高清中文矢量渲染」**的混合精修方案（脚本：[compose_hainan_v2.py](./scripts/compose_hainan_v2.py)）。
 
 ### 已修复并验收通过项
 
@@ -71,8 +71,8 @@
 
 | 文件 | 物理尺寸 | 分辨率 | 像素尺寸 | 色彩空间 | 大小 | 适配说明 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [hainan-huoshanshi-80x60cm-72dpi.jpg](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/output/hainan-huoshanshi-80x60cm-72dpi.jpg) | `80 × 60 cm`（推荐） | `72 DPI` | `2268 × 1701 px` | `RGB` | `1533.1 KB` | 与 4:3 原比例 1:1 匹配，无裁切、无变形、无留白 |
-| [hainan-huoshanshi-90x60cm-72dpi.jpg](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/output/hainan-huoshanshi-90x60cm-72dpi.jpg) | `90 × 60 cm`（备选） | `72 DPI` | `2551 × 1701 px` | `RGB` | `1548.4 KB` | 保持画面不拉伸，左右对称填充取自纸面的浅米底色 `(240, 235, 228)` |
+| [hainan-huoshanshi-80x60cm-72dpi.jpg](./output/hainan-huoshanshi-80x60cm-72dpi.jpg) | `80 × 60 cm`（推荐） | `72 DPI` | `2268 × 1701 px` | `RGB` | `1533.1 KB` | 与 4:3 原比例 1:1 匹配，无裁切、无变形、无留白 |
+| [hainan-huoshanshi-90x60cm-72dpi.jpg](./output/hainan-huoshanshi-90x60cm-72dpi.jpg) | `90 × 60 cm`（备选） | `72 DPI` | `2551 × 1701 px` | `RGB` | `1548.4 KB` | 保持画面不拉伸，左右对称填充取自纸面的浅米底色 `(240, 235, 228)` |
 
 > 说明：导出的 JPG 均采用 `quality=95, subsampling=0, optimize=True` 并写入 `dpi=(72, 72)` 元数据，中文细笔画边缘清晰，可直接提交 KT 板打印。
 
@@ -94,8 +94,8 @@
 
 | 文件 | 物理尺寸 | 分辨率 | 像素尺寸 | 色彩空间 | 大小 | 说明 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [hainan-huoshanshi-v3-ai-80x60cm-72dpi.jpg](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/output/hainan-huoshanshi-v3-ai-80x60cm-72dpi.jpg) | `80 × 60 cm` | `72 DPI` | `2268 × 1701 px` | `RGB` | `1306.6 KB` | 由原生 `1152 × 864` 放大至 `2268 × 1701`，4:3 无裁切 |
-| [hainan-huoshanshi-v3-ai-90x60cm-72dpi.jpg](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/output/hainan-huoshanshi-v3-ai-90x60cm-72dpi.jpg) | `90 × 60 cm` | `72 DPI` | `2551 × 1701 px` | `RGB` | `1322.1 KB` | 左右对称填充纸色 `(240, 235, 229)`，不拉伸画面 |
+| [hainan-huoshanshi-v3-ai-80x60cm-72dpi.jpg](./output/hainan-huoshanshi-v3-ai-80x60cm-72dpi.jpg) | `80 × 60 cm` | `72 DPI` | `2268 × 1701 px` | `RGB` | `1306.6 KB` | 由原生 `1152 × 864` 放大至 `2268 × 1701`，4:3 无裁切 |
+| [hainan-huoshanshi-v3-ai-90x60cm-72dpi.jpg](./output/hainan-huoshanshi-v3-ai-90x60cm-72dpi.jpg) | `90 × 60 cm` | `72 DPI` | `2551 × 1701 px` | `RGB` | `1322.1 KB` | 左右对称填充纸色 `(240, 235, 229)`，不拉伸画面 |
 
 ---
 
@@ -103,7 +103,7 @@
 
 ### 权威实景参考图
 
-- **文件**：[luoyi-gable-hainan-daily.jpg](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/references/luoyi-gable-hainan-daily.jpg)
+- **文件**：[luoyi-gable-hainan-daily.jpg](./references/luoyi-gable-hainan-daily.jpg)
 - **来源**：《海南日报》2025-05-12《火山石屋：取法天然见智慧》（王益友供图）——“澄迈老城镇罗驿村一栋火山石屋山墙上的石块呈‘人’字形抬升”。
 - **实景构造观察（直接来自照片）**：
   1. 石块并非圆浑大乱石，而是**粗修整、大小匀称的近方形/短矩形多孔火山石块**，缝隙紧凑；
@@ -120,8 +120,8 @@
 
 | 文件 | 物理尺寸 | 分辨率 | 像素尺寸 | 色彩空间 | 大小 | 说明 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [hainan-huoshanshi-v4-ai-80x60cm-72dpi.jpg](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/output/hainan-huoshanshi-v4-ai-80x60cm-72dpi.jpg) | `80 × 60 cm` | `72 DPI` | `2268 × 1701 px` | `RGB` | `1277.8 KB` | 由原生 `1152 × 864` 放大至 `2268 × 1701`，4:3 无裁切 |
-| [hainan-huoshanshi-v4-ai-90x60cm-72dpi.jpg](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/output/hainan-huoshanshi-v4-ai-90x60cm-72dpi.jpg) | `90 × 60 cm` | `72 DPI` | `2551 × 1701 px` | `RGB` | `1292.9 KB` | 左右对称填充纸色 `(242, 237, 231)`，不拉伸画面 |
+| [hainan-huoshanshi-v4-ai-80x60cm-72dpi.jpg](./output/hainan-huoshanshi-v4-ai-80x60cm-72dpi.jpg) | `80 × 60 cm` | `72 DPI` | `2268 × 1701 px` | `RGB` | `1277.8 KB` | 由原生 `1152 × 864` 放大至 `2268 × 1701`，4:3 无裁切 |
+| [hainan-huoshanshi-v4-ai-90x60cm-72dpi.jpg](./output/hainan-huoshanshi-v4-ai-90x60cm-72dpi.jpg) | `90 × 60 cm` | `72 DPI` | `2551 × 1701 px` | `RGB` | `1292.9 KB` | 左右对称填充纸色 `(242, 237, 231)`，不拉伸画面 |
 
 ---
 
@@ -140,8 +140,8 @@
 
 | 文件 | 物理尺寸 | 分辨率 | 像素尺寸 | 色彩空间 | 大小 | 说明 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [hainan-huoshanshi-v5-ai-80x60cm-72dpi.jpg](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/output/hainan-huoshanshi-v5-ai-80x60cm-72dpi.jpg) | `80 × 60 cm` | `72 DPI` | `2268 × 1701 px` | `RGB` | `1292.4 KB` | 由原生 `1152 × 864` 放大至 `2268 × 1701`，4:3 无裁切 |
-| [hainan-huoshanshi-v5-ai-90x60cm-72dpi.jpg](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/output/hainan-huoshanshi-v5-ai-90x60cm-72dpi.jpg) | `90 × 60 cm` | `72 DPI` | `2551 × 1701 px` | `RGB` | `1308.4 KB` | 左右对称填充纸色 `(242, 237, 231)`，不拉伸画面 |
+| [hainan-huoshanshi-v5-ai-80x60cm-72dpi.jpg](./output/hainan-huoshanshi-v5-ai-80x60cm-72dpi.jpg) | `80 × 60 cm` | `72 DPI` | `2268 × 1701 px` | `RGB` | `1292.4 KB` | 由原生 `1152 × 864` 放大至 `2268 × 1701`，4:3 无裁切 |
+| [hainan-huoshanshi-v5-ai-90x60cm-72dpi.jpg](./output/hainan-huoshanshi-v5-ai-90x60cm-72dpi.jpg) | `90 × 60 cm` | `72 DPI` | `2551 × 1701 px` | `RGB` | `1308.4 KB` | 左右对称填充纸色 `(242, 237, 231)`，不拉伸画面 |
 
 > **v5-ai 复盘（不推荐直接出图）**：用户反馈并经复查确认，AI 在强放大时把左右边缘撑成了过大的粗方块、同时把中间斜列挤压成了偏细的长条，全墙石块尺寸差距过大、美观度不如预期。
 
@@ -149,7 +149,7 @@
 
 ## 八、`v6` 等大石块底稿进展（`assets/v6-guide.png`）
 
-- 已通过 [build_gable_guide.py](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/scripts/build_gable_guide.py) 生成 100% 统一石块尺度的「人」字形山墙底稿 [v6-guide.png](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/assets/v6-guide.png)（原生 `2304 × 1728`，统一 `54 × 46 px` 近方形石块、42° 对称上扬、中轴锯齿咬合、严丝合缝贴合屋檐下沿）。
+- 已通过 [build_gable_guide.py](./scripts/build_gable_guide.py) 生成 100% 统一石块尺度的「人」字形山墙底稿 [v6-guide.png](./assets/v6-guide.png)（原生 `2304 × 1728`，统一 `54 × 46 px` 近方形石块、42° 对称上扬、中轴锯齿咬合、严丝合缝贴合屋檐下沿）。
 - **当前阻塞**：连续两次将 `v6-guide.png` 提交生图服务上火山石手绘质感均返回 `HTTP 503 UNAVAILABLE: No capacity available for model gemini-nano-banana-3 on the server`；按规则已停止重试，待服务容量恢复后可直接从 `v6-guide.png` 继续渲染并无缝贴回原生 `2304 × 1728` 的 `v2-final.png` 母版。
 
 ---
@@ -166,7 +166,7 @@
 
 ### `v4-hd` 重制方案与 100% 局部验收
 
-通过 [compose_hainan_v4_hd.py](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/scripts/compose_hainan_v4_hd.py) 以原生 `2304 × 1728` 的 `v2-final.png` 为超清母版，**局部移植 `v4-ai.jpg` 的整齐「人」字形山墙 + 使用系统高清字体 `STHeiti Medium` 全量重排所有小字**（5 个细节框底部说明统一 `28 px`、右上角两行小字 `31 px`、右下角声明 `29 px`），生成 [v4-hd-final.png](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/assets/v4-hd-final.png)。经 100% 原分辨率文字拼图复检：
+通过 [compose_hainan_v4_hd.py](./scripts/compose_hainan_v4_hd.py) 以原生 `2304 × 1728` 的 `v2-final.png` 为超清母版，**局部移植 `v4-ai.jpg` 的整齐「人」字形山墙 + 使用系统高清字体 `STHeiti Medium` 全量重排所有小字**（5 个细节框底部说明统一 `28 px`、右上角两行小字 `31 px`、右下角声明 `29 px`），生成 [v4-hd-final.png](./assets/v4-hd-final.png)。经 100% 原分辨率文字拼图复检：
 - 全部 **5 处糊字/畸变字已彻底根除**，每个笔画锐利清楚、对齐工整、无碰框、无纸纹残留旧字；
 - 右图「人」字形山墙与屋檐无缝衔接，无色差或锯齿；
 - 导出 `80 × 60 cm @ 72 DPI`（`2268 × 1701 px`）为轻微缩图而非放大，打印清晰度达标。
@@ -175,5 +175,5 @@
 
 | 文件 | 物理尺寸 | 分辨率 | 像素尺寸 | 色彩空间 | 大小 | 说明 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [hainan-huoshanshi-v4-hd-80x60cm-72dpi.jpg](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/output/hainan-huoshanshi-v4-hd-80x60cm-72dpi.jpg) | `80 × 60 cm`（推荐） | `72 DPI` | `2268 × 1701 px` | `RGB` | `1505.4 KB` | 原生 `2304 × 1728` 轻微缩至 `2268 × 1701`，全矢量小字超清，4:3 无裁切 |
-| [hainan-huoshanshi-v4-hd-90x60cm-72dpi.jpg](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/output/hainan-huoshanshi-v4-hd-90x60cm-72dpi.jpg) | `90 × 60 cm`（备选） | `72 DPI` | `2551 × 1701 px` | `RGB` | `1520.6 KB` | 左右对称填充纸色 `(240, 235, 228)`，不拉伸画面 |
+| [hainan-huoshanshi-v4-hd-80x60cm-72dpi.jpg](./output/hainan-huoshanshi-v4-hd-80x60cm-72dpi.jpg) | `80 × 60 cm`（推荐） | `72 DPI` | `2268 × 1701 px` | `RGB` | `1505.4 KB` | 原生 `2304 × 1728` 轻微缩至 `2268 × 1701`，全矢量小字超清，4:3 无裁切 |
+| [hainan-huoshanshi-v4-hd-90x60cm-72dpi.jpg](./output/hainan-huoshanshi-v4-hd-90x60cm-72dpi.jpg) | `90 × 60 cm`（备选） | `72 DPI` | `2551 × 1701 px` | `RGB` | `1520.6 KB` | 左右对称填充纸色 `(240, 235, 228)`，不拉伸画面 |

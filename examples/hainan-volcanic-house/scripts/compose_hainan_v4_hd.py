@@ -14,10 +14,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
-ROOT = Path(__file__).resolve().parent.parent
-V2_PATH = ROOT / "hainan" / "assets" / "v2-final.png"
-V4_AI_PATH = ROOT / "hainan" / "assets" / "v4-ai.jpg"
-OUT_PATH = ROOT / "hainan" / "assets" / "v4-hd-final.png"
+CASE_DIR = Path(__file__).resolve().parent.parent
+V2_PATH = CASE_DIR / "assets" / "v2-final.png"
+V4_AI_PATH = CASE_DIR / "assets" / "v4-ai.jpg"
+OUT_PATH = CASE_DIR / "assets" / "v4-hd-final.png"
 
 FONT_HEITI_MEDIUM = "/System/Library/Fonts/STHeiti Medium.ttc"
 FONT_HEITI_INDEX = 1  # Heiti SC Medium

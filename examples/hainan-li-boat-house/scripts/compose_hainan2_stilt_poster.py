@@ -16,14 +16,15 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 
-ROOT = Path(__file__).resolve().parent.parent
-PAPER_SRC = ROOT / "hainan" / "assets" / "v4-hd-final.png"
-STILT_EXT_ART = ROOT / "hainan2" / "assets" / "stilt-exterior.jpg"
-STILT_SEC_KINGPOST_ART = ROOT / "hainan2" / "assets" / "stilt-cross-section.jpg"
-STILT_SEC_CENTERPOST_ART = ROOT / "hainan2" / "assets" / "stilt-cross-section-centerpost.jpg"
-DETAILS_ART = ROOT / "hainan2" / "assets" / "art-details-2x2.jpg"
-OUT_KINGPOST = ROOT / "hainan2" / "assets" / "stilt-v1-final.png"
-OUT_CENTERPOST = ROOT / "hainan2" / "assets" / "stilt-v2-centerpost-final.png"
+CASE_DIR = Path(__file__).resolve().parent.parent
+REPO_ROOT = CASE_DIR.parent.parent
+PAPER_TILE = REPO_ROOT / ".agents" / "skills" / "shouchaobao-poster" / "resources" / "paper-vintage-tile.png"
+STILT_EXT_ART = CASE_DIR / "assets" / "stilt-exterior.jpg"
+STILT_SEC_KINGPOST_ART = CASE_DIR / "assets" / "stilt-cross-section.jpg"
+STILT_SEC_CENTERPOST_ART = CASE_DIR / "assets" / "stilt-cross-section-centerpost.jpg"
+DETAILS_ART = CASE_DIR / "assets" / "art-details-2x2.jpg"
+OUT_KINGPOST = CASE_DIR / "assets" / "stilt-v1-final.png"
+OUT_CENTERPOST = CASE_DIR / "assets" / "stilt-v2-centerpost-final.png"
 
 FONT_SONGTI = "/System/Library/Fonts/Supplemental/Songti.ttc"
 SONGTI_BLACK_IDX = 0
@@ -41,8 +42,7 @@ CANVAS_H = 1728
 
 
 def make_vintage_paper(width: int, height: int) -> Image.Image:
-    src = Image.open(PAPER_SRC).convert("RGB")
-    strip = src.crop((1080, 76, 1860, 214))
+    strip = Image.open(PAPER_TILE).convert("RGB")
     sw, sh = strip.size
     paper = Image.new("RGB", (width, height))
     y = 0

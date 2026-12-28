@@ -12,10 +12,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
-ROOT = Path(__file__).resolve().parent.parent
-V1_PATH = ROOT / "hainan" / "assets" / "v1-doubao.png"
-V2_PARTIAL_PATH = ROOT / "hainan" / "assets" / "v2-ai-partial.jpg"
-OUT_PATH = ROOT / "hainan" / "assets" / "v2-final.png"
+CASE_DIR = Path(__file__).resolve().parent.parent
+V1_PATH = CASE_DIR / "assets" / "v1-doubao.png"
+V2_PARTIAL_PATH = CASE_DIR / "assets" / "v2-ai-partial.jpg"
+OUT_PATH = CASE_DIR / "assets" / "v2-final.png"
 
 FONT_HEITI_MEDIUM = "/System/Library/Fonts/STHeiti Medium.ttc"
 FONT_HEITI_INDEX = 1  # Heiti SC Medium

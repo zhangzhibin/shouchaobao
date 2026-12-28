@@ -1,45 +1,106 @@
-# 手抄报工具集（shouchaobao）
+# 手抄报与科普展板制作工具集（shouchaobao）
 
-用于沉淀手抄报主题的选题规范、事实边界、成图版本、质检记录以及生图/排版提示词。
+一套**完全通用、与具体主题解耦**的中文手抄报 / 科普展板 / KT 板生产 Skill 与命令行工具集。
 
-## 目录约定
+核心理念：**让 AI 生图模型只画纯白底、零文字、有实景参考的手绘插画；由本地脚本在原生 `2304 × 1728`（4:3）复古纸底上无痕融纸，并矢量渲染全部印刷级中文字，最终导出经 `sips` 核验的 72 DPI RGB KT 板印刷 JPG。**
 
-每个主题独立一个目录：
+---
+
+## 一、仓库结构
 
 ```text
-.agents/skills/shouchaobao-poster/  # 本仓库沉淀的手抄报制作与印前质检 Skill（自动发现生效）
+.agents/skills/shouchaobao-poster/         # 独立的通用 Skill（自包含，可整目录复制复用）
+├── SKILL.md                               # 完整制作流程（新建 / 已有图精修 / 他人成图三档修复）
+├── scripts/
+│   ├── compose_poster.py                  # JSON 配置驱动的 2304×1728 融纸与全矢量排版引擎
+│   ├── audit_crops.py                     # 100% 原分辨率文字审计拼图 + 主图 50px 高度对齐网格
+│   └── export_kt.py                       # 通用 KT 板 JPG 导出脚本（cm / DPI / 自动纸色留白）
+├── templates/
+│   └── poster-config.example.json         # 新主题排版配置模板
+├── resources/
+│   └── paper-vintage-tile.png             # 内置无字复古米白纸纹平铺砖（780×138 无损 PNG）
+└── references/
+    ├── prompt-templates.md                # 纯白底无字插画与单点局部编辑提示词模板
+    ├── layout-and-typography.md           # 2304×1728 版面坐标骨架、字体配方与 Pillow 兼容技巧
+    └── fact-checking-and-qa.md            # 事实边界、多视图三维一致性与三档原地精修手册
 
-scripts/
-├── compose_hainan_v2.py            # 海南火山石古民居 v2 混合精修合成脚本
-├── compose_hainan_v4_hd.py         # 海南火山石古民居 v4-hd 超清重制脚本（原生 2304×1728 + 全小字矢量重排）
-├── compose_hainan2_poster.py       # 海南黎族船型屋（落地式）超清合成脚本
-├── compose_hainan2_stilt_poster.py # 海南黎族船型屋（高脚式・无窗・门居中）超清合成脚本
-├── fix_doubao_chuanwu.py           # 原豆包版「船屋.jpg」原地无痕精修脚本（文字+引线+底图2/3框）
-├── build_gable_guide.py            # 等大石块「人」字形山墙线稿底图生成脚本
-└── export_kt.py                    # 通用 KT 板印刷 JPG 导出脚本（指定 cm / DPI / 留白适配）
+scripts/                                   # 仓库根目录快捷 CLI 入口（直接委托执行 Skill 内置脚本）
+├── compose_poster.py
+├── audit_crops.py
+└── export_kt.py
 
-<topic>/
-├── spec.md        # 版面构图、定稿文案、事实边界与排版降级规则
-├── review.md      # 各版本成图质检记录（直接观察到的事实与待改项）
-├── prompt-v*.md   # 对应版本的生图或局部修图提示词
-├── references/    # 权威实景参考图归档（如罗驿村山墙海南日报原图）
-├── assets/        # 无损母版与过程图归档（如 v1-doubao.png、v2-final.png、v4-ai.jpg）
-└── output/        # KT 板印刷成品 JPG（如 80x60cm-72dpi.jpg）
+examples/                                  # 两个完整端到端示范案例（见 examples/README.md）
+├── README.md
+├── hainan-volcanic-house/                 # 示例 1：海南火山石古民居（含实景考据、局部精修与超清文字重制）
+└── hainan-li-boat-house/                  # 示例 2：海南黎族船型屋（含落地式、高脚双版与原豆包图原地精修）
 ```
 
-## 常用命令
+---
+
+## 二、快速开始（新建任意主题）
+
+> **环境要求**：Python 3 + Pillow（兼容 Pillow 8.4+）；macOS 内置 `Songti.ttc` / `STHeiti Medium.ttc` / `sips` 开箱即用（Linux 可安装 `NotoSansCJK` 字体）。
+
+### 1. 复制配置模板并准备无字纯白底素材
 
 ```bash
-# 导出 80x60cm（对应 60x80cm KT 板横排）、72 DPI RGB JPG
-python3 scripts/export_kt.py hainan/assets/v2-final.png hainan/output/hainan-huoshanshi-80x60cm-72dpi.jpg --width-cm 80 --height-cm 60 --dpi 72
-
-# 导出 90x60cm（自动取纸色左右留白、不拉伸画面）、72 DPI RGB JPG
-python3 scripts/export_kt.py hainan/assets/v2-final.png hainan/output/hainan-huoshanshi-90x60cm-72dpi.jpg --width-cm 90 --height-cm 60 --dpi 72 --fit contain
+mkdir -p my-topic/{references,assets,output}
+cp .agents/skills/shouchaobao-poster/templates/poster-config.example.json my-topic/poster.json
 ```
 
-## 主题索引
+按 [prompt-templates.md](.agents/skills/shouchaobao-poster/references/prompt-templates.md) 生成纯白底无字插画，并编辑 `my-topic/poster.json` 填入文案与图片路径。
 
-| 目录 | 主题 | 当前版本 | 状态 |
+### 2. 合成原生 `2304 × 1728` 超清母版 PNG
+
+```bash
+python3 scripts/compose_poster.py my-topic/poster.json
+```
+
+### 3. 生成 100% 原分辨率文字与高度对齐质检图
+
+```bash
+python3 scripts/audit_crops.py \
+  my-topic/assets/poster-v1-final.png \
+  /tmp/audit-text.png \
+  --hero-grid /tmp/audit-hero-grid.png
+```
+
+### 4. 导出 KT 板印刷级 JPG（72 DPI RGB）
+
+```bash
+# 首选：80×60cm（对应 60×80cm KT 板横排，4:3 原比例 1:1，2268×1701 px，零裁切零留白）
+python3 scripts/export_kt.py \
+  my-topic/assets/poster-v1-final.png \
+  my-topic/output/my-topic-80x60cm-72dpi.jpg \
+  --width-cm 80 --height-cm 60 --dpi 72
+
+# 备选：90×60cm（对应 60×90cm KT 板横排，2551×1701 px，自动取纸色左右对称留白不拉伸）
+python3 scripts/export_kt.py \
+  my-topic/assets/poster-v1-final.png \
+  my-topic/output/my-topic-90x60cm-72dpi.jpg \
+  --width-cm 90 --height-cm 60 --dpi 72 --fit contain
+```
+
+---
+
+## 三、独立复用 Skill
+
+`.agents/skills/shouchaobao-poster/` **零外部依赖**（纸纹、模板、脚本、规范全部自包含），可直接复制安装到其他仓库或全局 Skills 目录：
+
+```bash
+# 安装为 Antigravity 全局 Skill（供所有项目随时触发）
+cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
+```
+
+详细工作流与触发条件见 [SKILL.md](.agents/skills/shouchaobao-poster/SKILL.md)。
+
+---
+
+## 四、完整示例（`examples/`）
+
+仓库内置两个完整打磨过的实战示范案例，涵盖**实景考据、三维一致性纠偏、混合精修、100% 文字审计与他人成图原地修复**，详见 [examples/README.md](examples/README.md)：
+
+| 示例目录 | 主题 | 示范模式 | 推荐印刷成品 |
 | --- | --- | --- | --- |
-| [hainan/](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/) | 海南火山石古民居 | `assets/v4-hd-final.png`（推荐印刷版） | 原生 `2304×1728` 超清母版 + `v4` 整齐「人」字形山墙 + 全量小字高清矢量重排，已彻底修复旧版糊字/畸变字，已导出 80×60cm & 90×60cm JPG |
-| [hainan2/](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan2/) | 海南黎族船型屋（三版可选） | 落地版：`v4-final.png` / 高脚瓜柱版：`stilt-v1-final.png` / 高脚中柱落地版：`stilt-v2-centerpost-final.png` | 落地式与高脚式（无窗、门居中，含瓜柱与中柱落地两版）均已三维对齐并导出 80×60cm & 90×60cm（72 DPI RGB JPG） |
+| [examples/hainan-volcanic-house/](examples/hainan-volcanic-house/) | 海南火山石古民居 | 模式 B（已有成图局部移植山墙 + 全量小字超清矢量重制） | `output/hainan-huoshanshi-v4-hd-80x60cm-72dpi.jpg` |
+| [examples/hainan-li-boat-house/](examples/hainan-li-boat-house/) | 海南黎族船型屋 | 模式 A（从零纯白底手绘 + 程序平面图 + 三维对齐，含落地式与高脚双版）+ 模式 C（原豆包图第 3 档原地精修） | `output/hainan-chuanxingwu-80x60cm-72dpi.jpg`、`output/hainan-chuanxingwu-gaojiao-zhongzhu-80x60cm-72dpi.jpg` |

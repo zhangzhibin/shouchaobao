@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """对原版「船屋.jpg」（2048x1152，假JPG真PNG）做第 3 档无损原地精修。
 
-修复内容（不改动原文件 hainan2/船屋.jpg，另存新文件）：
+修复内容（不改动原文件 examples/hainan-li-boat-house/船屋.jpg，另存新文件）：
 1. 修复全部 8 处文字/乱码/标点：
    - 清除右上角太阳图标下极小乱码；「通阳隔热」→「遮阳隔热」
    - 「隔阳保雨，」→「遮阳防雨，」
@@ -23,11 +23,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
-ROOT = Path(__file__).resolve().parent.parent
-SRC_IMG = ROOT / "hainan2" / "船屋.jpg"
-CARDS23_IMG = ROOT / "hainan2" / "assets" / "doubao-fix-cards23.jpg"
-FIXED_PNG = ROOT / "hainan2" / "assets" / "chuanwu-doubao-fixed.png"
-FIXED_16X9_JPG = ROOT / "hainan2" / "output" / "chuanwu-doubao-fixed-16x9-72dpi.jpg"
+CASE_DIR = Path(__file__).resolve().parent.parent
+SRC_IMG = CASE_DIR / "船屋.jpg"
+CARDS23_IMG = CASE_DIR / "assets" / "doubao-fix-cards23.jpg"
+FIXED_PNG = CASE_DIR / "assets" / "chuanwu-doubao-fixed.png"
+FIXED_16X9_JPG = CASE_DIR / "output" / "chuanwu-doubao-fixed-16x9-72dpi.jpg"
 
 FONT_HIRA = "/System/Library/Fonts/Hiragino Sans GB.ttc"
 HIRA_W6_IDX = 2  # Hiragino Sans GB W6 (与原图粗黑体极为接近)

@@ -15,9 +15,9 @@ import random
 from PIL import Image, ImageDraw, ImageFilter
 
 
-ROOT = Path(__file__).resolve().parent.parent
-V2_PATH = ROOT / "hainan" / "assets" / "v2-final.png"
-GUIDE_OUT = ROOT / "hainan" / "assets" / "v6-guide.png"
+CASE_DIR = Path(__file__).resolve().parent.parent
+V2_PATH = CASE_DIR / "assets" / "v2-final.png"
+GUIDE_OUT = CASE_DIR / "assets" / "v6-guide.png"
 
 # 右图山墙精确五边形边界（基于 v2-final.png 像素扫描实测，紧贴屋檐下沿阴影线）
 X_LEFT = 1332

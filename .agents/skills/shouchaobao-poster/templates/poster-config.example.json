@@ -1,0 +1,73 @@
+{
+  "title": "主题主标题（6-8字为宜）",
+  "subtitle": "副标题：点出背后的核心智慧或特点",
+  "output": "assets/poster-v1-final.png",
+  "hero": {
+    "left": {
+      "image": "assets/art-hero-pair.jpg",
+      "split_pair": "left",
+      "valign": "bottom",
+      "sharpen": true
+    },
+    "right": {
+      "image": "assets/art-hero-pair.jpg",
+      "split_pair": "right",
+      "valign": "bottom",
+      "sharpen": true
+    },
+    "right_label": {
+      "title": "右侧图小标题",
+      "lines": [
+        "一句简明结构说明。",
+        "（必要事实边界限定）"
+      ]
+    }
+  },
+  "details": [
+    {
+      "title": "细节一",
+      "caption": "简短准确说明，8-12字。",
+      "image": "assets/art-details-2x2.jpg",
+      "grid_2x2_cell": 0
+    },
+    {
+      "title": "细节二",
+      "caption": "简短准确说明，8-12字。",
+      "image": "assets/art-details-2x2.jpg",
+      "grid_2x2_cell": 1
+    },
+    {
+      "title": "细节三",
+      "caption": "简短准确说明，8-12字。",
+      "image": "assets/art-details-2x2.jpg",
+      "grid_2x2_cell": 2
+    },
+    {
+      "title": "细节四",
+      "caption": "简短准确说明，8-12字。",
+      "image": "assets/art-details-2x2.jpg",
+      "grid_2x2_cell": 3
+    },
+    {
+      "title": "细节五",
+      "caption": "简短准确说明，8-12字。",
+      "image": "assets/art-detail-5.png"
+    }
+  ],
+  "bottom": {
+    "heading": "核心原理解析（如：如何适应当地环境？）",
+    "row1": [
+      "要点一｜简明因果表达，严守事实边界。",
+      "要点二｜简明因果表达，严守事实边界。",
+      "要点三｜简明因果表达，严守事实边界。"
+    ],
+    "row2": [
+      "要点四｜简明因果表达，严守事实边界。",
+      "要点五｜简明因果表达，严守事实边界。"
+    ]
+  },
+  "footer": {
+    "closing": "因地制宜，一句凝练的结语总结。",
+    "disclaimer": "示意图｜参考公开测绘与图文资料，非精确复原。"
+  }
+}

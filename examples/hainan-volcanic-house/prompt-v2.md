@@ -1,6 +1,6 @@
 # 海南火山石古民居｜v2 修正提示词
 
-> 以下提示词均严格对齐 [spec.md](file:///Users/zhangzhibin/Documents/mygit/shouchaobao/hainan/spec.md) 的定稿文案与事实边界，可直接复制到豆包等图像生成/编辑工具使用。
+> 以下提示词均严格对齐 [spec.md](./spec.md) 的定稿文案与事实边界，可直接复制到豆包等图像生成/编辑工具使用。
 
 ---
 
