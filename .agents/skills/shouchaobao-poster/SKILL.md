@@ -34,7 +34,8 @@ shouchaobao-poster/
 └── references/
     ├── layout-and-typography.md           # 构图选型指南 + 内置预设 museum-watercolor-4x3 详细规范
     ├── prompt-templates.md                # 纯白底无字插画与单点局部编辑提示词模板
-    └── fact-checking-and-qa.md            # 事实边界、图文/三维一致性与三档原地精修手册
+    ├── fact-checking-and-qa.md            # 事实边界、图文/三维一致性与三档原地精修手册
+    └── faq.md                             # 常见问题（FAQ）与两个实战案例避坑复盘
 ```
 
 ---

@@ -64,7 +64,8 @@ flowchart TB
 └── references/
     ├── prompt-templates.md                # 纯白底无字插画与单点局部编辑提示词模板
     ├── layout-and-typography.md           # 2304×1728 版面坐标骨架、字体配方与 Pillow 兼容技巧
-    └── fact-checking-and-qa.md            # 事实边界、多视图三维一致性与三档原地精修手册
+    ├── fact-checking-and-qa.md            # 事实边界、多视图三维一致性与三档原地精修手册
+    └── faq.md                             # 常见问题（FAQ）与两个实战案例避坑复盘
 
 scripts/                                   # 仓库根目录快捷 CLI 入口（直接委托执行 Skill 内置脚本）
 ├── compose_poster.py

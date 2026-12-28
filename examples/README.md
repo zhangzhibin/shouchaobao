@@ -2,6 +2,8 @@
 
 本目录收录了使用 [shouchaobao-poster](../.agents/skills/shouchaobao-poster/SKILL.md) 工作流完整落地的两个中文科普手抄报案例。每个案例自包含 `spec.md`、`review.md`、`references/`、`assets/`、`output/` 及该案例专用的历史定制脚本 `scripts/`，与核心通用 Skill 完全解耦。
 
+> 想快速看这两个案例里踩过的所有坑与通用答疑，直接看 [常见问题（FAQ）与实战案例避坑复盘](../.agents/skills/shouchaobao-poster/references/faq.md)。
+
 ---
 
 ## 示例 1：海南火山石古民居（`hainan-volcanic-house/`）
