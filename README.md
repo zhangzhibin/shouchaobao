@@ -185,6 +185,10 @@ cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
 
 ![高脚船屋瓜柱畅通版与中柱落地版对比](examples/showcase/compare-stilt-centerpost.jpg)
 
+**⑦ 程序修图的边界反例：硬多边形强切粘连部件（双绳共手柄）200% 放大必露抠图毛刺**
+
+![程序硬切粘连部件导致抠图毛刺与断口反例](examples/showcase/pitfall-programmatic-cutout-bug.jpg)
+
 ---
 
 ## 五、完整示例索引（`examples/`）
