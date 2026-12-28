@@ -127,9 +127,14 @@
 
 ![Nano Banana 学习豆包手绘风与手写字体三图对照](./showcase/compare-tech-style-transfer-3way.jpg)
 
+**豆包防撞脸提示词重绘实测（豆包 v1 模板撞脸 vs 豆包 v2 差异化面部词修正 vs NB 路线 A 对照）：**
+
+![四位科学家肖像三方对照：豆包 v1 vs 豆包 v2 vs NB](./showcase/compare-tech-portraits-fix.jpg)
+
 - **文件索引**：
   - 竖版 A4 纯白底 300 DPI 直打成品（Nano Banana 零错字版，`2480 × 3508 px`，外圈 4% 严格纯白 `100.0%`）：[tech-patriotism-a4-300dpi.jpg](./tech-patriotism/output/tech-patriotism-a4-300dpi.jpg)
   - Nano Banana 模板 5 原图（`864 × 1152`，外圈均值 `254.7`、0 错字）：[nano-banana-scientists-full.jpg](./tech-patriotism/assets/nano-banana-scientists-full.jpg)
   - Nano Banana 风格迁移实验路线 A 原图（纯提示词 4 条笔触约束，零参考图）：[nb-style-exp-a-pure-prompt.jpg](./tech-patriotism/assets/nb-style-exp-a-pure-prompt.jpg)
   - Nano Banana 风格迁移实验路线 B 原图（跨题材喂豆包《跳绳》图作风格参考）：[nb-style-exp-b-style-ref.jpg](./tech-patriotism/assets/nb-style-exp-b-style-ref.jpg)
-  - 豆包 模板 5 原图（`1500 × 2000`，高分细腻彩铅 + 真楷体手写字，但三位男科学家面部偏通用模板撞脸；外圈均值 `245.8` 需漂白，底行含 1 处错字 `报酬祖国`）：[doubao-scientists-v1.jpg](./tech-patriotism/assets/doubao-scientists-v1.jpg)
+  - 豆包 模板 5 v1 原图（`1500 × 2000`，高分细腻彩铅 + 真楷体手写字，但三位男科学家面部偏通用模板撞脸；外圈均值 `245.8`，底行含 1 处错字 `报酬祖国`）：[doubao-scientists-v1.jpg](./tech-patriotism/assets/doubao-scientists-v1.jpg)
+  - 豆包 模板 5 v2 防撞脸重绘原图（`1500 × 2000`，补充差异化面部描述后袁隆平/南仁东辨识度大增、全篇 0 错字；外圈中位 `249`）：[doubao-scientists-v2.jpg](./tech-patriotism/assets/doubao-scientists-v2.jpg)
