@@ -1,139 +1,142 @@
 ---
 name: shouchaobao-poster
 description: >-
-  End-to-end workflow for creating, auditing, repairing, and print-exporting
-  museum-grade Chinese educational posters / hand-drawn newspapers (手抄报 / 科普展板 / KT板).
-  Use when designing a new poster topic, fact-checking architectural or scientific
-  illustrations, fixing AI-generated Chinese typos/leader lines/mismatched thumbnails
-  in-place, composing pure watercolor illustrations with crisp native 2304x1728 vector
-  Chinese typography, or exporting verified 72 DPI RGB JPGs for 60x80cm / 60x90cm KT boards.
+  Universal two-layer workflow for creating, auditing, repairing, and print-exporting
+  Chinese hand-drawn newspapers and educational posters (任意主题手抄报 / 科普展板 / 读书小报 / KT板),
+  covering history, science, biology, literature, culture, architecture, safety, and holiday themes.
+  Combines a domain-agnostic 6-stage creation methodology with pluggable layout/visual presets
+  (including the bundled 2304x1728 museum watercolor 4:3 preset, JSON composer, 100% text audit tool,
+  and 72 DPI RGB KT board exporter).
 ---
 
-# 手抄报与科普展板制作工作流（Shouchaobao Poster）
+# 通用手抄报与科普展板工作流（Shouchaobao Poster）
 
-本 Skill 是一套**完全独立、可复用于任意主题**的科普手抄报 / KT 板生产工作流（不依赖任何具体案例目录）。
+本 Skill 采用**「通用抽象流程（Layer 1） + 可插拔版式预设（Layer 2）」**双层架构，适用于**任意主题**（科普百科、历史时间轴、生物图鉴、读书小报、节日文化、地理人文、建筑解析、安全教育等）与**任意创作起点**。
 
-核心原则：**让 AI 生图模型只画纯白底、零文字、有实景参考的手绘插画；由本地脚本在原生 `2304 × 1728`（4:3）复古纸底上无痕融纸，并矢量渲染全部印刷级中文字。**
+- **Layer 1（通用六阶段方法论）**：跨题材、跨媒介不变的核心生产逻辑——先定立意与规格，再做考据与信息分层，再按内容逻辑选构图与视觉系统，然后分层生产与图文分离合成，经过多维度 100% 质检闭环，最后按介质规范交付归档。
+- **Layer 2（可插拔预设 Preset）**：将某种具体的画幅、配色、版式骨架与自动化脚本打包为可直接调用的预设；本 Skill 内置开箱即用的 **`museum-watercolor-4x3`** 预设（原生 `2304 × 1728` 复古纸纹 + 钢笔淡彩 + 5 卡片 + 3+2 总结胶囊），也可按需切换为时间轴、双栏对比、中心辐射或手账分栏等任意自定义版式。
 
 ---
 
-## 一、Skill 内置资产（开箱即用）
-
-本 Skill 目录自包含完整脚本、模板、纸纹素材与规范文档，可随项目使用，也可整目录复制到全局 skills 目录复用：
+## 一、Skill 内置资产（零案例依赖，自包含）
 
 ```text
 shouchaobao-poster/
-├── SKILL.md                               # 本主流程文档
+├── SKILL.md                               # 本主流程（双层架构）
 ├── scripts/
-│   ├── compose_poster.py                  # JSON 配置驱动的 2304×1728 融纸与全矢量排版引擎
-│   ├── audit_crops.py                     # 100% 原分辨率文字审计拼图 + 主图 50px 高度对齐网格
-│   └── export_kt.py                       # KT 板印刷级 JPG 导出工具（cm / DPI / 自动纸色留白）
+│   ├── compose_poster.py                  # 内置预设 museum-watercolor-4x3 的 JSON 驱动合成引擎
+│   ├── audit_crops.py                     # 通用 100% 原分辨率文字审计拼图 + 主图高度参考网
+│   └── export_kt.py                       # 通用印刷级 JPG 导出（任意 cm / DPI / 自动留白适配）
 ├── templates/
-│   └── poster-config.example.json         # 新主题排版配置模板
+│   └── poster-config.example.json         # 内置预设的 JSON 排版配置模板
 ├── resources/
 │   └── paper-vintage-tile.png             # 通用无字复古米白纸纹平铺砖（780×138 无损 PNG）
 └── references/
-    ├── prompt-templates.md                # 纯白底无字插画与精准局部编辑提示词模板
-    ├── layout-and-typography.md           # 2304×1728 坐标骨架、字体墨色配方与 Pillow 兼容技巧
-    └── fact-checking-and-qa.md            # 事实边界、多视图三维一致性与三档原地精修手册
+    ├── layout-and-typography.md           # 构图选型指南 + 内置预设 museum-watercolor-4x3 详细规范
+    ├── prompt-templates.md                # 纯白底无字插画与单点局部编辑提示词模板
+    └── fact-checking-and-qa.md            # 事实边界、图文/三维一致性与三档原地精修手册
 ```
 
 ---
 
-## 二、先选工作模式
+## 二、动手前先选创作模式
 
-接到任务时，先判断属于哪种场景，不要一上来就盲目重画：
+接到任务时，先根据起点判断最省力、最不破坏原作的路径：
 
-| 场景 | 推荐路线 | 关键原则 |
+| 起点模式 | 适用场景 | 核心做法 |
 | --- | --- | --- |
-| **A. 新建主题 / 彻底重做** | 实景调研 → 写 `spec.md` → AI 纯白底无字插画 → `compose_poster.py` 原生 `2304×1728` 合成 → `audit_crops.py` 质检 → `export_kt.py` 导出 | 插画与文字彻底分离，杜绝 AI 错字与分辨率减半 |
-| **B. 已有成图（如外部生图初稿）但有错字/糊字/漏项** | 先跑 `audit_crops.py` 做 **100% 局部放大审计** → 以高分原图为底，原地纸纹清理 + 矢量重排文字 + 局部移植修正插画 | 保留原生高分线稿与大标题，只修坏掉的局部 |
-| **C. 他人成图、未获重做许可** | 提供 **3 档原地精修** 让用户拍板：①纯文字校对+转真JPG / ②+修错引线 / ③+替换错配小图 | 绝不覆盖原文件，最大限度尊重原作者构图与画风 |
+| **模式 A：全新创作 / 彻底重做** | 新主题、或旧稿结构性硬伤过多 | 完整执行 Layer 1 六阶段；图文彻底分离，选用内置预设或定制版式 |
+| **模式 B：已有初稿混合精修** | 已有 AI/外部成图，构图好但有错字、糊字或局部画错 | 保留原图高分底版 → 100% 局部审计 → 纸纹清理 + 矢量重排文字 + 局部移植修正插画 |
+| **模式 C：他人成图原地修复** | 他人作品、未获重做许可 | 原文件只读不覆盖，提供 **3 档原地精修** 由用户选择：①纯文字校对+转真JPG / ②+修错引线 / ③+替换错配小图 |
 
 ---
 
-## 三、标准项目目录约定（新建主题时）
-
-每个新主题建议独立建目录，所有过程资产可追溯、不覆盖历史版本：
+## 三、Layer 1：任意手抄报通用六阶段流程
 
 ```text
-<topic>/
-├── spec.md          # 构图、逐字定稿文案、事实边界红线、排版降级优先级
-├── poster.json      # 由 templates/poster-config.example.json 复制修改的排版配置
-├── review.md        # 各版本 100% 放大质检记录、实测印刷参数与复盘
-├── references/      # 权威实景参考照（如权威媒体/博物馆/测绘配图）
-├── assets/          # 纯白底手绘素材、合成母版 PNG（原生 2304×1728）
-└── output/          # 印刷成品 JPG（真 RGB JPEG，72 DPI，80×60cm / 90×60cm）
+① 定位与规格 ──▶ ② 考据与信息架构 ──▶ ③ 构图与视觉系统
+                                            │
+⑥ 介质交付与归档 ◀── ⑤ 多维度质检闭环 ◀── ④ 分层生产与图文合成
 ```
+
+### 阶段 1：选题立意与载体定位（Define）
+1. **收束核心立意**：把宽泛题材提炼为一句主旨（决定“重点讲什么、主动舍弃什么”）。
+2. **明确受众与阅读距离**：决定文字密度、字号下限与语言风格（如小学生阅读 / 科普展板远观 / 读书分享）。
+3. **锁死载体与画幅比例**：开工前确定目标物理尺寸或屏幕比例（如 4开/8开纸、60×80cm / 60×90cm KT 板、A3 打印、竖版海报），绝不画完再强行拉伸。
+
+### 阶段 2：内容考据与信息架构（Research & Structure）
+1. **划定事实边界**：区分「确凿事实」「仅在局部/特定条件下成立的特征」与「缺乏实证的推测」；涉及真实事物、历史人物、自然生物或科学装置时，**先查权威图文/实景参考并归档至 `references/`**。
+2. **建立四级信息层级**（写入 `<topic>/spec.md`）：
+   - `L1 标题层`：主标题 + 点题副标题（3 秒看懂主题与视角）；
+   - `L2 主视觉层`：最核心的视觉主体、场景或主图解；
+   - `L3 拆解模块层`：3–6 个并列或递进的知识单元；
+   - `L4 总结与元信息层`：核心规律归纳、一句凝练结语与参考来源声明。
+3. **预设删减优先级**：提前约定版面放不下时“先合并/删哪项、必须保留哪项”，避免后期硬塞。
+
+### 阶段 3：构图骨架与视觉语言设计（Layout & Art Direction）
+1. **按内容逻辑选构图骨架**（详见 [references/layout-and-typography.md](./references/layout-and-typography.md)）：
+   - **总分拆解型**（主视觉 + 细节卡片 + 底部归纳）：建筑、生物、器物、科学原理、节气/百科科普（可直接套用内置预设 `museum-watercolor-4x3`）；
+   - **时间轴 / 路径型**：历史沿革、人物生平、工艺流程、植物生长周期；
+   - **双栏 / 矩阵对比型**：古今对比、分类辨析、正反观点、地域差异；
+   - **中心辐射 / 手账分栏型**：读书小报、节日文化、游记、安全教育。
+2. **统一视觉系统**：锁定底纸质感、主辅配色（通常 ≤ 3–4 个色系）、插画画风、标题/正文字体层级，并刻意保留留白。
+3. **克制装饰原则**：默认**不加杂乱箭头、引线、无关贴纸与花哨重框**，靠分区排版与清晰配图自解释。
+
+### 阶段 4：分层生产与图文分离合成（Produce）
+核心铁律：**视觉素材与文字排版彻底分离**（AI 只画纯白底/透明底无字插画，复杂几何/数据图表由程序或矢量工具精确绘制，文字一律在原生高分辨率画布上由系统矢量字体渲染）。
+1. **分块生产插画素材**：按构图模块分别产出主图、细节小图网格（如 `2×2`）或自定义示意图，提示词模板见 [references/prompt-templates.md](./references/prompt-templates.md)。若生图服务报 `HTTP 503` 等容量错误，停止死循环重试并如实汇报。
+2. **原生高分合成与排版**：
+   - 使用内置预设 `museum-watercolor-4x3` 时，直接填写 `<topic>/poster.json` 并运行 `compose_poster.py`；
+   - 使用其他构图骨架（如时间轴、竖版手账）时，复用相同的「复古/纯色底纸 + 纯白底正片叠底融纸 + 系统高清矢量字体渲染」底层原则编写对应布局脚本或使用专业排版工具。
+
+### 阶段 5：多维度质检与单点迭代闭环（Audit & Iterate）
+**绝不凭整图缩略图下结论！** 详细检查表见 [references/fact-checking-and-qa.md](./references/fact-checking-and-qa.md)：
+1. **图文与逻辑一致性校验**：文字表述与配图细节是否 100% 吻合？多模块/多视图之间是否存在比例或逻辑冲突？有无绝对化或失实措辞？
+2. **100% 实际阅读比例审计**：运行 `audit_crops.py`（或按阅读比例局部裁切）逐字排查错别字、糊字、缺字（如宋体 `U+30FB` 方块）、碰框、对齐偏差与标点不统一。
+3. **单点精准修订**：每次只锁定一个具体问题修正，历史版本只增不覆。
+
+### 阶段 6：介质适配与可复现归档（Deliver & Archive）
+1. **按目标介质导出并核验参数**：使用 `export_kt.py` 导出印刷级 JPG（`quality=95, subsampling=0`）并用 `sips` 校验真实格式（杜绝假 `.jpg` 真 PNG）、DPI、像素与 RGB 色彩空间；再对成品做一次高分辨率文字抽检。
+2. **标准项目归档结构**：
+   ```text
+   <topic>/
+   ├── spec.md          # 立意、定稿文案、事实边界与删减优先级
+   ├── poster.json      # 排版配置（使用内置预设时）
+   ├── review.md        # 各版本 100% 质检记录与实测导出参数
+   ├── references/      # 权威实景/资料参考图
+   ├── assets/          # 纯白底素材与无损合成母版 PNG
+   └── output/          # 最终印刷/发布成品 JPG
+   ```
 
 ---
 
-## 四、标准六步制作流程（新建 / 重做模式）
+## 四、Layer 2：开箱即用的内置预设（`museum-watercolor-4x3`）
 
-### Step 1：实景调研与事实边界定稿
-1. 凡涉及真实建筑、生物、科学装置、民俗或器物，**必须先检索并查看权威实景照片/测绘资料**，归档至 `<topic>/references/`，严禁放任 AI 望文生义。
-2. 编写 `<topic>/spec.md`，锁定：
-   - 逐字定稿文案（主副标题、右图旁注、底部 5 个细节框、底部 5 条 3+2 要点、结语、来源免责声明）；
-   - **事实边界（红线）**：仅属局部/特定子类的特征必须加限定词（如 `（仅部分地区）`、`（常见形式之一）`），缺乏实证的机理绝不写死，一律加注 `示意图｜参考……资料，非精确复原。`；
-   - **全局版面约束**：默认**不加杂乱箭头、引线、连接线**，靠清晰分区与准确配图自解释。
-
-### Step 2：生成纯白底、零文字的手绘插画素材
-- **严禁让 AI 在同一张图里画小号中文字**。把画面拆成 1–2 次无字纯白底（`#FFFFFF`）钢笔淡彩插画生成：
-  - **上排双主图**：16:9 纯白底双联图（外观 + 剖面/侧面，配置文件中用 `"split_pair": "left" / "right"` 自动裁切），或两张独立 4:3 单图；
-  - **中排细节小图**：用 `4:3` 的 `2 × 2` 网格一次生成 4 张独立无边框小图（配置文件中用 `"grid_2x2_cell": 0..3` 自动扫描纯白分界列裁切），单张约 `576 × 432 px`，缩进 `2304 × 1728` 卡片时是**缩图而非放大**；
-  - **平面图 / 结构几何图**：优先用 Python Pillow 直接绘制高精矢量示意图（另存为纯白底 PNG 填入第 5 张卡片），保证几何关系与主图三维零冲突。
-- 提示词模板见 [references/prompt-templates.md](./references/prompt-templates.md)。
-- 若生图服务返回 `HTTP 503` 等容量错误，**停止死循环重试**，如实汇报状态或切换本地修图方案。
-
-### Step 3：多视图三维一致性与美学验收
-拿到插画后，必须用 `read_file(..., ImageOptions={"MediaResolution": "high"})` 逐图核查：
-- 检查是否出现实景形制错误、意外乱码字、背景杂物或水印；
-- 对同时包含外观、剖面、平面与细节特写的主题，逐项对照 [references/fact-checking-and-qa.md](./references/fact-checking-and-qa.md) 中的三维一致性检查表。
-
-### Step 4：原生 `2304 × 1728` 融纸合成与全矢量排版
-1. 复制 [templates/poster-config.example.json](./templates/poster-config.example.json) 为 `<topic>/poster.json`，填入定稿文案与纯白底插画路径（默认自动使用 Skill 内置的 `resources/paper-vintage-tile.png` 复古纸纹，无需依赖任何其他案例文件）。
-2. 运行通用合成引擎 [scripts/compose_poster.py](./scripts/compose_poster.py)：
+当你的主题适合**「总分拆解型 + 横版 4:3 复古钢笔淡彩科普展板」**时，可直接零代码走完第 4–6 步：
 
 ```bash
+# 1. 复制配置模板并填入定稿文案与纯白底插画路径
+cp .agents/skills/shouchaobao-poster/templates/poster-config.example.json <topic>/poster.json
+
+# 2. 原生 2304×1728 无痕融纸合成与全矢量中文字排版（内置纸纹，零外部案例依赖）
 python3 .agents/skills/shouchaobao-poster/scripts/compose_poster.py <topic>/poster.json
-# 若仓库根目录存在 scripts/ 入口，也可直接运行：
-# python3 scripts/compose_poster.py <topic>/poster.json
-```
 
-引擎自动完成：纯白分界列扫描裁切（零串边）→ 近白拉白 + `ImageChops.multiply` 无痕融纸 → 复古细外框 → 5 张等宽细节卡片 → 3+2 半透明胶囊 → 全量系统矢量中文字渲染。版面参数与字体配方见 [references/layout-and-typography.md](./references/layout-and-typography.md)。
-
-### Step 5：100% 局部放大质检（必做门禁）
-**绝不凭整图缩略图下结论！** 运行 [scripts/audit_crops.py](./scripts/audit_crops.py) 生成 1:1 原分辨率检查图（临时质检图可输出至会话 scratch 目录，避免污染仓库）：
-
-```bash
+# 3. 100% 原分辨率文字审计拼图 + 可选 50px 主图高度参考网
 python3 .agents/skills/shouchaobao-poster/scripts/audit_crops.py \
   <topic>/assets/poster-v1-final.png \
   /tmp/audit-text.png \
   --hero-grid /tmp/audit-hero-grid.png
-```
 
-使用 `read_file(..., ImageOptions={"MediaResolution": "high"})` 逐项核对：
-- 全部文字 100% 锐利无错字、无碰框、无标点不统一；
-- 上排双主图通过 `50 px` 红色水平网格确认地平基线、屋脊/主体高度、墙高与檐高比例一致；
-- 发现任何微小瑕疵先修正配置或插画后重跑，复检通过再进入导出。
-
-### Step 6：KT 板印刷 JPG 导出与 `sips` 元数据核验
-运行 [scripts/export_kt.py](./scripts/export_kt.py)：
-
-```bash
-# 首选推荐：80×60cm（对应 60×80cm KT 板横排，4:3 原比例 1:1，2268×1701 px，零裁切零留白）
+# 4. 导出 KT 板印刷级 JPG（80×60cm 4:3 原比例首选；90×60cm 自动纸色留白备选）
 python3 .agents/skills/shouchaobao-poster/scripts/export_kt.py \
   <topic>/assets/poster-v1-final.png \
   <topic>/output/<topic>-80x60cm-72dpi.jpg \
   --width-cm 80 --height-cm 60 --dpi 72
 
-# 备选兼容：90×60cm（对应 60×90cm KT 板横排，2551×1701 px，自动取四角纸色左右对称留白不拉伸）
 python3 .agents/skills/shouchaobao-poster/scripts/export_kt.py \
   <topic>/assets/poster-v1-final.png \
   <topic>/output/<topic>-90x60cm-72dpi.jpg \
   --width-cm 90 --height-cm 60 --dpi 72 --fit contain
 ```
 
-导出后**必须**执行双重校验：
-1. `sips -g format -g pixelWidth -g pixelHeight -g dpiWidth -g dpiHeight -g space <output.jpg>` —— 确认 `format: jpeg`（杜绝假 `.jpg` 真 PNG）、`dpiWidth/dpiHeight: 72.000`、`space: RGB`、像素与目标物理尺寸精确一致；
-2. 对导出的 `80×60cm` JPG 再做一次 `read_file(high)` 抽检，确认中文字边缘锐利无压缩伪影，并记录到 `<topic>/review.md`。
+> 若仓库根目录存在 `scripts/` 快捷入口，上述命令也可直接简写为 `python3 scripts/compose_poster.py ...`。若当前主题更适合时间轴、双栏对比、竖版手账等其他版式，按 Layer 1 阶段 3–4 自由规划构图，仍可继续复用 `resources/paper-vintage-tile.png`、`audit_crops.py` 与 `export_kt.py`。
