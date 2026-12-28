@@ -60,7 +60,8 @@ flowchart TB
 ├── templates/
 │   └── poster-config.example.json         # 新主题排版配置模板
 ├── resources/
-│   └── paper-vintage-tile.png             # 内置无字复古米白纸纹平铺砖（780×138 无损 PNG）
+│   ├── paper-vintage-tile.png             # 内置无字复古米白纸纹平铺砖（780×138 无损 PNG）
+│   └── fonts/                             # 内置开源商用字体（站酷快乐体 + 霞鹜文楷，SIL OFL 1.1）
 └── references/
     ├── prompt-templates.md                # 纯白底无字插画与单点局部编辑提示词模板
     ├── layout-and-typography.md           # 2304×1728 版面坐标骨架、字体配方与 Pillow 兼容技巧

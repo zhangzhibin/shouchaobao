@@ -85,8 +85,20 @@ AI 经常先摆文字标签再“凭感觉拉直线”，缺少精确像素锚�
 ---
 
 ### Q9：换到 Linux / Windows 或其他项目目录能用吗？字体缺失怎么办？
-- 整个 `.agents/skills/shouchaobao-poster/` 目录自包含脚本、模板与复古纸纹，零外部案例依赖，可直接复制到其他仓库或全局 Skills 目录使用；
-- `compose_poster.py` 在 macOS 默认使用 `Songti.ttc`（标题）和 `STHeiti Medium.ttc`（正文），并内置回退链（`Hiragino Sans GB` → `NotoSansCJK`）；在 Linux / Windows 上安装对应中文字体后，在 `poster.json` 的 `style.title_font` / `style.body_font` 指定路径即可。
+- 整个 `.agents/skills/shouchaobao-poster/` 目录自包含脚本、模板、复古纸纹与两款开源商用字体（`resources/fonts/ZCOOLKuaiLe-Regular.ttf` 站酷快乐体与 `LXGWWenKaiLite-Medium.ttf` 霞鹜文楷，SIL OFL 1.1），零外部案例依赖，可直接复制到其他仓库或全局 Skills 目录使用；
+- `compose_poster.py` 在 macOS 默认使用 `Songti.ttc`（标题）和 `STHeiti Medium.ttc`（正文），并内置回退链；在 Linux / Windows 或需要手写/童趣风格时，直接在 `poster.json` 的 `style.title_font` / `style.body_font` 指向内置开源字体或系统字体路径即可。
+
+---
+
+### Q10：代码画的边框和版式显得死板，能靠代码模拟手绘风吗？为什么有时改完反而更违和？
+结合实测实验，答案分两层：
+1. **技术上，代码完全能去掉“PPT 塑料感”**：通过非对称波浪路径（Rough 抖动）、SVG 纸面毛边滤镜（`feTurbulence` + `feDisplacementMap`）、非规律彩铅排线肌理，再配合开源童趣/楷体字体（如内置的站酷快乐体 + 霞鹜文楷），纯代码框架也能做出很逼真的手绘质感。
+2. **审美上，最大的坑不是“不够像手绘”，而是「工艺成熟度撕裂」**：
+   - 如果把**专业插画师水准的 AI 角色（成熟度 8.5/10）** + **字字绝对对齐的系统字体（成熟度 9/10）** + **刻意模仿小学生歪扭无尺子的代码波浪框（成熟度 4/10）** 硬拼在同一张画布上，画面会显得格格不入，像“大人用电脑帮孩子拼的作业”。
+3. **正确的「三大频道选型」解法**：
+   - **专业科普展板**（成熟度统一为 9/10）→ 「AI 纯白底无字插画 + 本地代码规整细框与矢量排字」最协调；
+   - **童趣手绘电子直打稿**（成熟度统一为 7/10）→ 优先让**同一生图模型直出画风与笔触统一的整图**，代码只做最小侵入原地修错字/删重复行；
+   - **真·小学生手工手抄报** → 不要用电脑假装“画歪”，直接输出**干净统一的黑白线稿打印稿**，把涂色与手写交还给孩子。
 
 ---
 
