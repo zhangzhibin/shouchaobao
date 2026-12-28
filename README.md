@@ -139,9 +139,51 @@ cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
 
 ---
 
-## 四、完整示例（`examples/`）
+## 四、成品展示与关键过程截图
 
-仓库内置两个完整打磨过的实战示范案例，涵盖**实景考据、三维一致性纠偏、混合精修、100% 文字审计与他人成图原地修复**，详见 [examples/README.md](examples/README.md)：
+### 1. 最终 KT 板印刷成品（`80 × 60 cm @ 72 DPI RGB JPG`）
+
+| 示例 1 · 海南火山石古民居（`v4-hd` 超清重制） | 示例 2 · 海南黎族船型屋（落地式・柱墙合一） |
+| :---: | :---: |
+| ![海南火山石古民居 v4-hd 成品](examples/hainan-volcanic-house/output/hainan-huoshanshi-v4-hd-80x60cm-72dpi.jpg) | ![海南黎族船型屋落地式成品](examples/hainan-li-boat-house/output/hainan-chuanxingwu-80x60cm-72dpi.jpg) |
+| 模式 B：原生 `2304×1728` 母版 + 移植人字山墙 + 全小字矢量重排 | 模式 A：纯白底无字插画 + 程序矩形平面图 + 全矢量排版 |
+
+| 示例 2 · 海南黎族船型屋（高脚式・中柱落地版） | 示例 2 · 原豆包船屋图（第 3 档原地无痕精修） |
+| :---: | :---: |
+| ![海南黎族船型屋高脚中柱落地版成品](examples/hainan-li-boat-house/output/hainan-chuanxingwu-gaojiao-zhongzhu-80x60cm-72dpi.jpg) | ![原豆包船屋图第3档原地精修](examples/hainan-li-boat-house/output/chuanwu-doubao-fixed-16x9-72dpi.jpg) |
+| 模式 A 变体：高脚无窗、居中对开门、中柱穿梁落地对齐底柱 | 模式 C：原图不覆盖，修 8 处错字 + 3 条错引线 + 换 2 张错配小图 |
+
+### 2. 关键质检与避坑实拍对比（配合 [FAQ](.agents/skills/shouchaobao-poster/references/faq.md) 阅读）
+
+**① AI 望文生义 vs 权威实景照对比（为什么必须「先照后画」）**
+
+![AI 望文生义与权威实景照对比](examples/showcase/compare-real-vs-ai.jpg)
+
+**② AI 直出文字翻车实拍（错别字 · 漏项串行 · 微型乱码 · 叠字）**
+
+![AI 直出文字翻车实拍](examples/showcase/compare-ai-text-errors.jpg)
+
+**③ 为什么不能直接拿 `1152 × 864` 整图放大打印 KT 板？（100% 原像素实裁对比）**
+
+![100% 原像素文字清晰度对比](examples/showcase/compare-text-clarity.jpg)
+
+**④ 阶段 5 质检门禁：`audit_crops.py` 输出 50px 主图高度对齐网 + 底部全文字审校**
+
+![50px 主图水平对齐网与文字审校示例](examples/showcase/audit-demo.jpg)
+
+**⑤ 怎么修改别的 AI 已经输出的成品？（豆包原图 vs 原地第 3 档精修）**
+
+![豆包原图与原地第3档精修对比](examples/showcase/compare-doubao-inplace-fix.jpg)
+
+**⑥ 专业构造有多种说法时怎么决策？（横剖面与平面图同步自洽、双版并存）**
+
+![高脚船屋瓜柱畅通版与中柱落地版对比](examples/showcase/compare-stilt-centerpost.jpg)
+
+---
+
+## 五、完整示例索引（`examples/`）
+
+仓库内置两个完整打磨过的实战示范案例，涵盖**实景考据、三维一致性纠偏、混合精修、100% 文字审计与他人成图原地修复**，更多过程素材与分步图解详见 [examples/README.md](examples/README.md)：
 
 | 示例目录 | 主题 | 示范模式 | 推荐印刷成品 |
 | --- | --- | --- | --- |
