@@ -132,4 +132,4 @@
   - Nano Banana 模板 5 原图（`864 × 1152`，外圈均值 `254.7`、0 错字）：[nano-banana-scientists-full.jpg](./tech-patriotism/assets/nano-banana-scientists-full.jpg)
   - Nano Banana 风格迁移实验路线 A 原图（纯提示词 4 条笔触约束，零参考图）：[nb-style-exp-a-pure-prompt.jpg](./tech-patriotism/assets/nb-style-exp-a-pure-prompt.jpg)
   - Nano Banana 风格迁移实验路线 B 原图（跨题材喂豆包《跳绳》图作风格参考）：[nb-style-exp-b-style-ref.jpg](./tech-patriotism/assets/nb-style-exp-b-style-ref.jpg)
-  - 豆包 模板 5 原图（`1500 × 2000`，高分彩铅传神 + 真楷体手写字；外圈均值 `245.8` 需漂白，底行含 1 处错字 `报酬祖国`）：[doubao-scientists-v1.jpg](./tech-patriotism/assets/doubao-scientists-v1.jpg)
+  - 豆包 模板 5 原图（`1500 × 2000`，高分细腻彩铅 + 真楷体手写字，但三位男科学家面部偏通用模板撞脸；外圈均值 `245.8` 需漂白，底行含 1 处错字 `报酬祖国`）：[doubao-scientists-v1.jpg](./tech-patriotism/assets/doubao-scientists-v1.jpg)

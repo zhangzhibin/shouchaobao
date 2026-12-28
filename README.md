@@ -195,7 +195,7 @@ cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
 
 ![Nano Banana 与豆包 v2 A4 300DPI 100% 清晰度实测对比](examples/showcase/compare-nb-vs-doubao-100pct.jpg)
 
-**⑨ 模板 5「2D 印刷格式描述」跨模型原图实测（科技报国：Nano Banana 极白零错字 vs 豆包 3× 像素传神彩铅与 1 处「报酬」错字）**
+**⑨ 模板 5「2D 印刷格式描述」跨模型原图实测（科技报国：Nano Banana 极白/肖像神似/零错字 vs 豆包 3× 像素细腻彩铅/楷体与 1 处「报酬」错字）**
 
 ![Nano Banana 与豆包科技报国原图对比](examples/showcase/compare-tech-nb-vs-doubao.jpg)
 
