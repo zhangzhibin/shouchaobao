@@ -64,7 +64,7 @@ Keep EVERYTHING ELSE in the source image 100% preserved untouched:
 
 ---
 
-## 模板 4：本地合成配图替换（修复他人成图里的错配小框）
+## 模板 4：本地合成配图替换（修复其他 AI 成品里的错配小框）
 
 ```text
 Generate a wide 16:9 horizontal sheet containing TWO cleanly separated rectangular architectural detail illustrations placed side by side on a pure white (#FFFFFF) background (with a wide vertical white gap in the middle).

@@ -1,6 +1,6 @@
 # 示范案例与成品图解（Examples）
 
-本目录收录了使用 [shouchaobao-poster](../.agents/skills/shouchaobao-poster/SKILL.md) 工作流完整落地的两个中文科普手抄报案例。每个案例自包含 `spec.md`、`review.md`、`references/`、`assets/`、`output/` 及该案例专用的历史定制脚本 `scripts/`，与核心通用 Skill 完全解耦。
+本目录收录了使用 [shouchaobao-poster](../.agents/skills/shouchaobao-poster/SKILL.md) 工作流完整落地的三个跨题材中文手抄报案例（覆盖 72 DPI 展板与 300 DPI 校园黑板报 A4 打印）。每个案例自包含 `spec.md`、`review.md`、`assets/`、`output/` 及该案例专用的定制脚本 `scripts/`，与核心通用 Skill 完全解耦。
 
 > 想快速看这两个案例里踩过的所有坑与通用答疑，直接看 [常见问题（FAQ）与实战案例避坑复盘](../.agents/skills/shouchaobao-poster/references/faq.md)。
 
@@ -79,3 +79,21 @@
   - 高脚式・瓜柱畅通版（无窗、门居中）：[hainan-chuanxingwu-gaojiao-80x60cm-72dpi.jpg](./hainan-li-boat-house/output/hainan-chuanxingwu-gaojiao-80x60cm-72dpi.jpg) ｜ [90×60cm](./hainan-li-boat-house/output/hainan-chuanxingwu-gaojiao-90x60cm-72dpi.jpg)
   - 高脚式・中柱落地版（无窗、门居中）：[hainan-chuanxingwu-gaojiao-zhongzhu-80x60cm-72dpi.jpg](./hainan-li-boat-house/output/hainan-chuanxingwu-gaojiao-zhongzhu-80x60cm-72dpi.jpg) ｜ [90×60cm](./hainan-li-boat-house/output/hainan-chuanxingwu-gaojiao-zhongzhu-90x60cm-72dpi.jpg)
   - 原豆包版原地精修：[chuanwu-doubao-fixed-16x9-72dpi.jpg](./hainan-li-boat-house/output/chuanwu-doubao-fixed-16x9-72dpi.jpg) ｜ [90×60cm](./hainan-li-boat-house/output/chuanwu-doubao-fixed-90x60cm-72dpi.jpg) ｜ [80×60cm](./hainan-li-boat-house/output/chuanwu-doubao-fixed-80x60cm-72dpi.jpg)
+
+---
+
+## 示例 3：小学四年级黑板报「健康运动 · 跳绳」（`sports/`）
+
+- **目录**：[sports/](./sports/)
+- **规范、脚本与复盘**：[spec.md](./sports/spec.md) ｜ [review.md](./sports/review.md) ｜ [compose_sports_poster.py](./sports/scripts/compose_sports_poster.py)
+- **示范要点**：
+  - 验证升级后的 Skill 在**非建筑、非博物馆校园作业场景**的完整交互式落地流程（交付形态分流、四年级控字 ~125 字、安全与体测常识核查、底部留白手写署名栏）；
+  - 摆脱复古做旧展板风，改用明亮童趣马克笔风格，并示范**零外部 AI 生图依赖的纯本地 Chrome W3C SVG + Pillow 300 DPI 矢量排版管线**；
+  - 输出原生 `2480 × 3508 px`（`21.0 × 29.7 cm @ 300 DPI`）竖版 A4 真 RGB JPG，近距离贴黑板报清晰锐利。
+
+| 参考实拍起点（手涂色 A4 范例） | 最终竖版 A4 `300 DPI` 全彩印刷成品 |
+| :---: | :---: |
+| ![校园手涂色参考图](./sports/微信图片_20261108221608_661_122.jpg) | ![小学四年级跳绳竖版A4成品](./sports/output/jump-rope-a4-300dpi.jpg) |
+
+- **推荐 A4 打印成品（300 DPI RGB JPG）**：
+  - 竖版 A4（`21 × 29.7 cm @ 300 DPI`，`2480 × 3508 px`）：[jump-rope-a4-300dpi.jpg](./sports/output/jump-rope-a4-300dpi.jpg)

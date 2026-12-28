@@ -16,7 +16,7 @@
 flowchart TB
     Start(["先看起点"]) --> ModeA["模式 A：从头新建 / 彻底重做"]
     Start --> ModeB["模式 B：已有初稿，局部精修"]
-    Start --> ModeC["模式 C：他人成图，原地微调"]
+    Start --> ModeC["模式 C：修改其他 AI 成品，原地微调"]
 
     subgraph L1 ["Layer 1 · 通用六阶段（白话主干）"]
         direction LR
@@ -72,10 +72,11 @@ scripts/                                   # 仓库根目录快捷 CLI 入口（
 ├── audit_crops.py
 └── export_kt.py
 
-examples/                                  # 两个完整端到端示范案例（见 examples/README.md）
+examples/                                  # 三个跨题材完整示范案例（见 examples/README.md）
 ├── README.md
-├── hainan-volcanic-house/                 # 示例 1：海南火山石古民居（含实景考据、局部精修与超清文字重制）
-└── hainan-li-boat-house/                  # 示例 2：海南黎族船型屋（含落地式、高脚双版与原豆包图原地精修）
+├── hainan-volcanic-house/                 # 示例 1：海南火山石古民居（模式 B：局部精修与超清文字重制）
+├── hainan-li-boat-house/                  # 示例 2：海南黎族船型屋（模式 A：图文分离三维对齐 + 模式 C：原地精修）
+└── sports/                                # 示例 3：小学四年级黑板报·健康运动跳绳（校园活力风 · 竖版 A4 300 DPI 纯本地矢量管线）
 ```
 
 ---
@@ -153,6 +154,11 @@ cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
 | ![海南黎族船型屋高脚中柱落地版成品](examples/hainan-li-boat-house/output/hainan-chuanxingwu-gaojiao-zhongzhu-80x60cm-72dpi.jpg) | ![原豆包船屋图第3档原地精修](examples/hainan-li-boat-house/output/chuanwu-doubao-fixed-16x9-72dpi.jpg) |
 | 模式 A 变体：高脚无窗、居中对开门、中柱穿梁落地对齐底柱 | 模式 C：原图不覆盖，修 8 处错字 + 3 条错引线 + 换 2 张错配小图 |
 
+| 示例 3 · 小学四年级黑板报「健康运动 · 跳绳」（竖版 A4 `300 DPI`） | 参考起点（手涂色 A4 实拍参考） |
+| :---: | :---: |
+| ![小学四年级跳绳竖版A4成品](examples/sports/output/jump-rope-a4-300dpi.jpg) | ![校园手涂色参考图](examples/sports/微信图片_20261108221608_661_122.jpg) |
+| 校园活力风：纯本地 Chrome SVG + 原生 `2480×3508` 矢量排版，留白手写署名区 | 摆脱复古博物馆风预设，验证跨题材与近距离 `300 DPI` 打印链路 |
+
 ### 2. 关键质检与避坑实拍对比（配合 [FAQ](.agents/skills/shouchaobao-poster/references/faq.md) 阅读）
 
 **① AI 望文生义 vs 权威实景照对比（为什么必须「先照后画」）**
@@ -183,9 +189,10 @@ cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
 
 ## 五、完整示例索引（`examples/`）
 
-仓库内置两个完整打磨过的实战示范案例，涵盖**实景考据、三维一致性纠偏、混合精修、100% 文字审计与他人成图原地修复**，更多过程素材与分步图解详见 [examples/README.md](examples/README.md)：
+仓库内置三个覆盖不同题材、画幅与创作方式的实战示范案例，更多过程素材与分步图解详见 [examples/README.md](examples/README.md)：
 
-| 示例目录 | 主题 | 示范模式 | 推荐印刷成品 |
+| 示例目录 | 主题 | 示范模式与规格 | 推荐印刷成品 |
 | --- | --- | --- | --- |
-| [examples/hainan-volcanic-house/](examples/hainan-volcanic-house/) | 海南火山石古民居 | 模式 B（已有成图局部移植山墙 + 全量小字超清矢量重制） | `output/hainan-huoshanshi-v4-hd-80x60cm-72dpi.jpg` |
-| [examples/hainan-li-boat-house/](examples/hainan-li-boat-house/) | 海南黎族船型屋 | 模式 A（从零纯白底手绘 + 程序平面图 + 三维对齐，含落地式与高脚双版）+ 模式 C（原豆包图第 3 档原地精修） | `output/hainan-chuanxingwu-80x60cm-72dpi.jpg`、`output/hainan-chuanxingwu-gaojiao-zhongzhu-80x60cm-72dpi.jpg` |
+| [examples/hainan-volcanic-house/](examples/hainan-volcanic-house/) | 海南火山石古民居 | 模式 B（已有成图局部移植山墙 + 全量小字超清矢量重制 · KT 板 72 DPI） | `output/hainan-huoshanshi-v4-hd-80x60cm-72dpi.jpg` |
+| [examples/hainan-li-boat-house/](examples/hainan-li-boat-house/) | 海南黎族船型屋 | 模式 A（纯白底手绘 + 程序平面图 + 三维对齐）+ 模式 C（豆包图第 3 档原地精修 · KT 板 72 DPI） | `output/hainan-chuanxingwu-80x60cm-72dpi.jpg`、`output/hainan-chuanxingwu-gaojiao-zhongzhu-80x60cm-72dpi.jpg` |
+| [examples/sports/](examples/sports/) | 小学四年级 · 健康运动（跳绳） | 校园活力风 · 交互式定稿 + 纯本地 SVG 矢量插画 + 原生竖版 A4 `300 DPI` 直出 | `output/jump-rope-a4-300dpi.jpg` |
