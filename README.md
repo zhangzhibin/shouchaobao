@@ -156,7 +156,7 @@ cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
 
 | 示例 3 · 小学四年级黑板报「健康运动 · 跳绳」（竖版 A4 `300 DPI`） | 参考起点（手涂色 A4 实拍参考） |
 | :---: | :---: |
-| ![小学四年级跳绳竖版A4成品](examples/sports/output/jump-rope-a4-300dpi.jpg) | ![校园手涂色参考图](examples/sports/微信图片_20261108221608_661_122.jpg) |
+| ![小学四年级跳绳竖版A4成品](examples/sports/output/jump-rope-a4-300dpi.jpg) | ![校园手涂色参考图](examples/sports/reference-running-a4.jpg) |
 | 校园活力风：纯本地 Chrome SVG + 原生 `2480×3508` 矢量排版，留白手写署名区 | 摆脱复古博物馆风预设，验证跨题材与近距离 `300 DPI` 打印链路 |
 
 ### 2. 关键质检与避坑实拍对比（配合 [FAQ](.agents/skills/shouchaobao-poster/references/faq.md) 阅读）

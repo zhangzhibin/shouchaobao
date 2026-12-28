@@ -93,7 +93,7 @@
 
 | 参考实拍起点（手涂色 A4 范例） | 最终竖版 A4 `300 DPI` 全彩印刷成品 |
 | :---: | :---: |
-| ![校园手涂色参考图](./sports/微信图片_20261108221608_661_122.jpg) | ![小学四年级跳绳竖版A4成品](./sports/output/jump-rope-a4-300dpi.jpg) |
+| ![校园手涂色参考图](./sports/reference-running-a4.jpg) | ![小学四年级跳绳竖版A4成品](./sports/output/jump-rope-a4-300dpi.jpg) |
 
 - **推荐 A4 打印成品（300 DPI RGB JPG）**：
   - 竖版 A4（`21 × 29.7 cm @ 300 DPI`，`2480 × 3508 px`）：[jump-rope-a4-300dpi.jpg](./sports/output/jump-rope-a4-300dpi.jpg)
