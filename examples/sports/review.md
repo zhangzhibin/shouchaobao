@@ -18,13 +18,23 @@
 
 | 文件 | 版本定位 | 物理尺寸 | 分辨率 | 像素尺寸 | 说明与质检结论 |
 | --- | --- | --- | --- | --- | --- |
-| [jump-rope-doubao-v2-print-a4-300dpi.jpg](./output/jump-rope-doubao-v2-print-a4-300dpi.jpg) | **豆包 v2 精修直打版（推荐家用 A4 打印）** | `21.0 × 29.7 cm`（竖版 A4） | `300 DPI` | `2480 × 3508 px` | **「统一童趣手绘频道」最佳成品**：基于豆包单绳原图，通过 [fix_doubao_jump_rope.py](./scripts/fix_doubao_jump_rope.py) 整体上移原笔迹无痕消除重复行「`2. 提神护眼：`」，再经 `export_kt.py --pure-white` 色度保护校准将微灰底 `(246,245,247)` 严格归零至 `(255,255,255)`（四角纯白占比 `100.0%`，浅彩与横格线零冲淡），1748.3 KB |
+| [jump-rope-doubao-v2-print-a4-300dpi.jpg](./output/jump-rope-doubao-v2-print-a4-300dpi.jpg) | **豆包 v2 精修直打版（近看 A4 首选）** | `21.0 × 29.7 cm`（竖版 A4） | `300 DPI` | `2480 × 3508 px` | **「统一童趣手绘频道」近看锐度最佳**：基于豆包单绳原图（`1344 × 1792`，放大约 1.7×），通过 [fix_doubao_jump_rope.py](./scripts/fix_doubao_jump_rope.py) 整体上移原笔迹无痕消除重复行「`2. 提神护眼：`」，再经 `export_kt.py --pure-white` 色度保护校准将微灰底 `(246,245,247)` 严格归零至 `(255,255,255)`（四角纯白占比 `100.0%`，浅彩与横格线零冲淡），1748.3 KB |
+| [jump-rope-nano-banana-print-a4-300dpi.jpg](./output/jump-rope-nano-banana-print-a4-300dpi.jpg) | **Nano Banana 一次直出直打版（零返工 / 远观醒目）** | `21.0 × 29.7 cm`（竖版 A4） | `300 DPI` | `2480 × 3508 px` | **一次成图零错字、零重复行、单绳一次过关**：基于 [nano-banana-jump-rope-full.jpg](./assets/nano-banana-jump-rope-full.jpg)（原生 `864 × 1152`，放大约 2.7×），经 `export_kt.py --pure-white` 导出（外圈 4% 区域严格纯白占比 `98.44%`，非纯白 1.56% 为右侧延边彩虹跑道；横格线、荧光笔底纹与腮红完整保留），1207.1 KB。粗圆黑字贴黑板报 1–2m 远看醒目；短板为原生分辨率低于豆包，近看线条略柔和，且板块一第 1 条存在 `耐 / 力，` 跨行拆词 |
 | [jump-rope-a4-300dpi.jpg](./output/jump-rope-a4-300dpi.jpg) | v1 · 纯本地矢量版（零 AI 备用） | `21.0 × 29.7 cm`（竖版 A4） | `300 DPI` | `2480 × 3508 px` | 零外部生图依赖，全 SVG + Pillow 300 DPI 直出，1186.1 KB，无抠图瑕疵 |
 | [jump-rope-ai-a4-300dpi.jpg](./output/jump-rope-ai-a4-300dpi.jpg) | **v2 · 程序硬切修图反例（保留供警示，不推荐直接印刷）** | `21.0 × 29.7 cm`（竖版 A4） | `300 DPI` | `2480 × 3508 px` | Nano Banana 原图因提示词未锁死单帧物理状态而画出“头顶+脚底两根跳绳”；尝试用多边形程序硬切去掉下半圈后，**200% 放大可见左右橙色手柄与绳子分叉处存在明显蓝色尖刺、断口与残留三角片**，作为程序修图能力边界反例保留（对比截图见 `examples/showcase/pitfall-programmatic-cutout-bug.jpg`） |
 | [jump-rope-v1-a4-300dpi.png](./assets/jump-rope-v1-a4-300dpi.png) | v1 无损母版 | — | — | `2480 × 3508 px` | 脚本：[compose_sports_poster.py](./scripts/compose_sports_poster.py) |
 | [jump-rope-v2-ai-a4-300dpi.png](./assets/jump-rope-v2-ai-a4-300dpi.png) | v2 反例母版 | — | — | `2480 × 3508 px` | 脚本：[compose_sports_ai_poster.py](./scripts/compose_sports_ai_poster.py) |
+| [nano-banana-jump-rope-full.jpg](./assets/nano-banana-jump-rope-full.jpg) | Nano Banana 整版直出原图 | 3:4 竖版 | `300 DPI`（元数据） | `864 × 1152 px` | 改进提示词（锁死单根头顶拱弧 + 纯白底 + 完整定稿文案）一次直出；全篇零错字、单绳准确、底色均值 `[254.3, 254.3, 254.0]`（外圈 3% 严格 `(255,255,255)` 占 69.5%），仅原生像素偏低 |
 | [doubao-jump-rope-v1.jpg](./assets/doubao-jump-rope-v1.jpg) | 豆包直出 v1（原图存档） | 3:4 竖版 | `72 DPI` | `1500 × 2000 px` | 整图彩铅画风高度统一；存在 2 处瑕疵：腰后多半根蓝绳（双绳闭合圈）、板块一重复一行 `2. 提神护眼：` |
 | [doubao-jump-rope-v2.jpg](./assets/doubao-jump-rope-v2.jpg) | 豆包直出 v2（单绳原图存档） | 3:4 竖版 | `72 DPI` | `1344 × 1792 px` | 跳绳已完美修为单根头顶高拱弧、手柄衔接自然无毛刺（与程序硬切反例形成鲜明对照）；仅板块一留有一行孤立重复的 `2. 提神护眼：` |
+
+### 4. Nano Banana vs 豆包 v2（A4 300 DPI 1:1 原像素切片实测）
+
+![Nano Banana 与豆包 v2 A4 300DPI 100% 清晰度实测对比](../showcase/compare-nb-vs-doubao-100pct.jpg)
+
+- **一次成图省心度**：Nano Banana 胜出——按升级后的防双绳提示词一次直出即达成零错字、零重复行、单绳物理正确与接近纯白的底纸，无需二次返工。
+- **A4 近看锐度与手写质感**：豆包 v2 修复版胜出——原生分辨率高出约 `2.4×` 像素（`1344×1792` vs `864×1152`），放大到 A4 300 DPI 后人物描边与楷体手写字笔画更锐利，且无 `耐 / 力` 跨行拆词。
+- **使用建议**：贴教室黑板报 1–2 米远观两者均可（Nano Banana 粗字更醒目）；若作为近距离阅览或上交纸质 A4 作业，优先选豆包 v2 精修直打版。
 
 ### v2-ai 踩坑复盘（核心教训）
 1. **跳绳“双绳”根因**：原提示词同时提及头顶与脚底（或“完整弧线”），导致 Nano Banana 与豆包均将两个物理时刻叠画成 360° 闭合圈。儿童手抄报优选**单根头顶高拱弧**（构图饱满且不与脚下彩虹跑道打架），必须在提示词源头严禁第二根绳。

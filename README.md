@@ -190,6 +190,10 @@ cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
 
 ![程序硬切粘连部件导致抠图毛刺与断口反例](examples/showcase/pitfall-programmatic-cutout-bug.jpg)
 
+**⑧ 同一份定稿提示词跨模型实测：Nano Banana（零返工一次直出 · 原生 `864×1152`）vs 豆包 v2（原生 `1344×1792` · 100% 锐度对比）**
+
+![Nano Banana 与豆包 v2 A4 300DPI 100% 清晰度实测对比](examples/showcase/compare-nb-vs-doubao-100pct.jpg)
+
 ---
 
 ## 五、完整示例索引（`examples/`）
@@ -200,4 +204,4 @@ cp -R .agents/skills/shouchaobao-poster ~/.gemini/antigravity/skills/
 | --- | --- | --- | --- |
 | [examples/hainan-volcanic-house/](examples/hainan-volcanic-house/) | 海南火山石古民居 | 模式 B（已有成图局部移植山墙 + 全量小字超清矢量重制 · KT 板 72 DPI） | `output/hainan-huoshanshi-v4-hd-80x60cm-72dpi.jpg` |
 | [examples/hainan-li-boat-house/](examples/hainan-li-boat-house/) | 海南黎族船型屋 | 模式 A（纯白底手绘 + 程序平面图 + 三维对齐）+ 模式 C（豆包图第 3 档原地精修 · KT 板 72 DPI） | `output/hainan-chuanxingwu-80x60cm-72dpi.jpg`、`output/hainan-chuanxingwu-gaojiao-zhongzhu-80x60cm-72dpi.jpg` |
-| [examples/sports/](examples/sports/) | 小学四年级 · 健康运动（跳绳） | 校园活力风 · 交互式定稿 + 纯本地 SVG 矢量插画 + 原生竖版 A4 `300 DPI` 直出 | `output/jump-rope-a4-300dpi.jpg` |
+| [examples/sports/](examples/sports/) | 小学四年级 · 健康运动（跳绳） | 统一童趣手绘频道 · 纯白底 A4 `300 DPI` 跨模型直出实测（附纯本地 SVG 备用版与硬切反例） | `output/jump-rope-doubao-v2-print-a4-300dpi.jpg`、`output/jump-rope-nano-banana-print-a4-300dpi.jpg` |

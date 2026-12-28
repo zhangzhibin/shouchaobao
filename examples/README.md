@@ -91,12 +91,17 @@
   - 摆脱复古做旧展板风，改用明亮童趣马克笔风格，并示范**零外部 AI 生图依赖的纯本地 Chrome W3C SVG + Pillow 300 DPI 矢量排版管线**；
   - 输出原生 `2480 × 3508 px`（`21.0 × 29.7 cm @ 300 DPI`）竖版 A4 真 RGB JPG，近距离贴黑板报清晰锐利。
 
-| 参考实拍起点（手涂色 A4 范例） | 最终竖版 A4 `300 DPI` 全彩印刷成品 |
-| :---: | :---: |
-| ![校园手涂色参考图](./sports/reference-running-a4.jpg) | ![小学四年级跳绳竖版A4成品](./sports/output/jump-rope-a4-300dpi.jpg) |
+| 参考实拍起点（手涂色 A4 范例） | 豆包 v2 精修直打版（近看 A4 首选） | Nano Banana 一次直出直打版（零返工） |
+| :---: | :---: | :---: |
+| ![校园手涂色参考图](./sports/reference-running-a4.jpg) | ![豆包 v2 精修纯白底 A4 成品](./sports/output/jump-rope-doubao-v2-print-a4-300dpi.jpg) | ![Nano Banana 一次直出纯白底 A4 成品](./sports/output/jump-rope-nano-banana-print-a4-300dpi.jpg) |
+
+**Nano Banana（原生 `864×1152`）vs 豆包 v2（原生 `1344×1792`）A4 300 DPI 1:1 原像素切片对比：**
+
+![Nano Banana 与豆包 v2 A4 300DPI 100% 清晰度实测对比](./showcase/compare-nb-vs-doubao-100pct.jpg)
 
 - **推荐 A4 打印成品（300 DPI RGB JPG）**：
-  - **推荐家用 A4 直打版**（豆包单绳统一画风 + 无痕删重复行 + `--pure-white` 严格 `(255,255,255)` 纯白底）：[jump-rope-doubao-v2-print-a4-300dpi.jpg](./sports/output/jump-rope-doubao-v2-print-a4-300dpi.jpg)
+  - **推荐近看 A4 直打版**（豆包单绳统一画风 + 无痕删重复行 + `--pure-white` 严格 `(255,255,255)` 纯白底，近看笔画更锐利）：[jump-rope-doubao-v2-print-a4-300dpi.jpg](./sports/output/jump-rope-doubao-v2-print-a4-300dpi.jpg)
+  - **推荐零返工黑板报直打版**（Nano Banana 一次直出零错字单绳 + `--pure-white` 纯白底，粗圆字远看醒目）：[jump-rope-nano-banana-print-a4-300dpi.jpg](./sports/output/jump-rope-nano-banana-print-a4-300dpi.jpg)
   - 竖版 A4 纯本地矢量版（零 AI 备用，`2480 × 3508 px`）：[jump-rope-a4-300dpi.jpg](./sports/output/jump-rope-a4-300dpi.jpg)
   - 竖版 A4 AI 硬切修图反例（保留供警示，手柄与绳子连接处存在抠图毛刺）：[jump-rope-ai-a4-300dpi.jpg](./sports/output/jump-rope-ai-a4-300dpi.jpg)
 
