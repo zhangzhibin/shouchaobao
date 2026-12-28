@@ -199,4 +199,4 @@ python3 .agents/skills/shouchaobao-poster/scripts/export_kt.py \
   --width-cm 90 --height-cm 60 --dpi 72 --fit contain
 ```
 
-> 若仓库根目录存在 `scripts/` 快捷入口，上述命令也可直接简写为 `python3 scripts/compose_poster.py ...`。导出近距离阅读的 A4 / A3 纸质打印稿时，可传入 `--dpi 300 --width-cm 29.7 --height-cm 21`（A4 横版，母版需原生高分辨率以避免放大发虚）。若当前主题更适合校园活力风、时间轴、双栏对比或手绘线稿，按 Layer 1 阶段 3–4 自由规划构图，仍可按需复用 `audit_crops.py` 与 `export_kt.py`。
+> 若仓库根目录存在 `scripts/` 快捷入口，上述命令也可直接简写为 `python3 scripts/compose_poster.py ...`。导出近距离阅读的 A4 / A3 家用白纸打印稿时，可传入 `--dpi 300 --width-cm 21 --height-cm 29.7 --fit contain --pure-white`（`--pure-white` 采用色度保护型纸面纯白校准，将灰/米白底纸严格归零至 `(255,255,255)`，省墨且与打印机物理白边无缝衔接，同时完整保留浅蓝/嫩黄/肤色等浅彩色）。若当前主题更适合校园活力风、时间轴、双栏对比或手绘线稿，按 Layer 1 阶段 3–4 自由规划构图，仍可按需复用 `audit_crops.py` 与 `export_kt.py`。

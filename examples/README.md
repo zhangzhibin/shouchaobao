@@ -96,7 +96,8 @@
 | ![校园手涂色参考图](./sports/reference-running-a4.jpg) | ![小学四年级跳绳竖版A4成品](./sports/output/jump-rope-a4-300dpi.jpg) |
 
 - **推荐 A4 打印成品（300 DPI RGB JPG）**：
-  - 竖版 A4 纯本地矢量版（无抠图瑕疵，`2480 × 3508 px`）：[jump-rope-a4-300dpi.jpg](./sports/output/jump-rope-a4-300dpi.jpg)
+  - **推荐家用 A4 直打版**（豆包单绳统一画风 + 无痕删重复行 + `--pure-white` 严格 `(255,255,255)` 纯白底）：[jump-rope-doubao-v2-print-a4-300dpi.jpg](./sports/output/jump-rope-doubao-v2-print-a4-300dpi.jpg)
+  - 竖版 A4 纯本地矢量版（零 AI 备用，`2480 × 3508 px`）：[jump-rope-a4-300dpi.jpg](./sports/output/jump-rope-a4-300dpi.jpg)
   - 竖版 A4 AI 硬切修图反例（保留供警示，手柄与绳子连接处存在抠图毛刺）：[jump-rope-ai-a4-300dpi.jpg](./sports/output/jump-rope-ai-a4-300dpi.jpg)
 
 **程序修图边界反例（200% 放大实拍：硬多边形强切粘连部件导致手柄连接处出现蓝色尖刺与断口）：**

@@ -18,7 +18,8 @@
 
 | 文件 | 版本定位 | 物理尺寸 | 分辨率 | 像素尺寸 | 说明与质检结论 |
 | --- | --- | --- | --- | --- | --- |
-| [jump-rope-a4-300dpi.jpg](./output/jump-rope-a4-300dpi.jpg) | **v1 · 纯本地矢量版（可用印刷版）** | `21.0 × 29.7 cm`（竖版 A4） | `300 DPI` | `2480 × 3508 px` | 零外部生图依赖，全 SVG + Pillow 300 DPI 直出，1186.1 KB，无抠图瑕疵 |
+| [jump-rope-doubao-v2-print-a4-300dpi.jpg](./output/jump-rope-doubao-v2-print-a4-300dpi.jpg) | **豆包 v2 精修直打版（推荐家用 A4 打印）** | `21.0 × 29.7 cm`（竖版 A4） | `300 DPI` | `2480 × 3508 px` | **「统一童趣手绘频道」最佳成品**：基于豆包单绳原图，通过 [fix_doubao_jump_rope.py](./scripts/fix_doubao_jump_rope.py) 整体上移原笔迹无痕消除重复行「`2. 提神护眼：`」，再经 `export_kt.py --pure-white` 色度保护校准将微灰底 `(246,245,247)` 严格归零至 `(255,255,255)`（四角纯白占比 `100.0%`，浅彩与横格线零冲淡），1748.3 KB |
+| [jump-rope-a4-300dpi.jpg](./output/jump-rope-a4-300dpi.jpg) | v1 · 纯本地矢量版（零 AI 备用） | `21.0 × 29.7 cm`（竖版 A4） | `300 DPI` | `2480 × 3508 px` | 零外部生图依赖，全 SVG + Pillow 300 DPI 直出，1186.1 KB，无抠图瑕疵 |
 | [jump-rope-ai-a4-300dpi.jpg](./output/jump-rope-ai-a4-300dpi.jpg) | **v2 · 程序硬切修图反例（保留供警示，不推荐直接印刷）** | `21.0 × 29.7 cm`（竖版 A4） | `300 DPI` | `2480 × 3508 px` | Nano Banana 原图因提示词未锁死单帧物理状态而画出“头顶+脚底两根跳绳”；尝试用多边形程序硬切去掉下半圈后，**200% 放大可见左右橙色手柄与绳子分叉处存在明显蓝色尖刺、断口与残留三角片**，作为程序修图能力边界反例保留（对比截图见 `examples/showcase/pitfall-programmatic-cutout-bug.jpg`） |
 | [jump-rope-v1-a4-300dpi.png](./assets/jump-rope-v1-a4-300dpi.png) | v1 无损母版 | — | — | `2480 × 3508 px` | 脚本：[compose_sports_poster.py](./scripts/compose_sports_poster.py) |
 | [jump-rope-v2-ai-a4-300dpi.png](./assets/jump-rope-v2-ai-a4-300dpi.png) | v2 反例母版 | — | — | `2480 × 3508 px` | 脚本：[compose_sports_ai_poster.py](./scripts/compose_sports_ai_poster.py) |

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """导出手抄报成图为 KT 板印刷用 JPG（精确物理尺寸 + DPI + 高质量 RGB）。"""
 
+from __future__ import annotations
+
 import argparse
 from pathlib import Path
 import statistics
 import sys
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 
 RESAMPLE_LANCZOS = getattr(Image, "Resampling", Image).LANCZOS
@@ -50,6 +52,42 @@ def convert_to_rgb(img: Image.Image) -> Image.Image:
     return img.convert("RGB")
 
 
+def whiten_paper_background(
+    img: Image.Image,
+    white_threshold: int | None = None,
+    max_chroma: int = 18,
+) -> tuple[Image.Image, int]:
+    """色度保护型纸面纯白校准：仅将高亮度、低饱和度的灰/米白底纸平滑拉至严格 (255,255,255)，
+    完整保留浅蓝/嫩黄/肤色等浅彩色与浅灰横格线，适合家用/办公 A4 打印机零底色省墨直打。
+    """
+    rgb = img.convert("RGB")
+    bg_rgb = sample_paper_color(rgb)
+    bg_min = min(bg_rgb)
+    hi_thr = white_threshold if white_threshold is not None else max(218, min(244, bg_min - 12))
+    lo_thr = max(0, hi_thr - 14)
+
+    r, g, b = rgb.split()
+    c_max = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    c_min = ImageChops.darker(ImageChops.darker(r, g), b)
+    chroma = ImageChops.subtract(c_max, c_min)
+
+    lut_luma = [
+        0 if v <= lo_thr else (255 if v >= hi_thr else round((v - lo_thr) * 255 / (hi_thr - lo_thr)))
+        for v in range(256)
+    ]
+    c_hi = max_chroma + 14
+    lut_chroma = [
+        255 if v <= max_chroma else (0 if v >= c_hi else round((c_hi - v) * 255 / (c_hi - max_chroma)))
+        for v in range(256)
+    ]
+
+    luma_mask = c_min.point(lut_luma)
+    chroma_mask = chroma.point(lut_chroma)
+    whiten_mask = ImageChops.multiply(luma_mask, chroma_mask)
+    pure_white = Image.new("RGB", rgb.size, (255, 255, 255))
+    return Image.composite(pure_white, rgb, whiten_mask), hi_thr
+
+
 def export_kt(
     input_path: Path,
     output_path: Path,
@@ -58,12 +96,18 @@ def export_kt(
     dpi: int,
     quality: int,
     fit: str,
+    pure_white: bool = False,
+    white_threshold: int | None = None,
 ) -> None:
     target_w = round(width_cm / 2.54 * dpi)
     target_h = round(height_cm / 2.54 * dpi)
 
     with Image.open(input_path) as raw:
         img = convert_to_rgb(raw)
+        whiten_note = ""
+        if pure_white:
+            img, used_thr = whiten_paper_background(img, white_threshold=white_threshold)
+            whiten_note = f", pure_white(thr={used_thr})"
         src_w, src_h = img.size
         src_ratio = src_w / src_h
         dst_ratio = target_w / target_h
@@ -86,12 +130,16 @@ def export_kt(
             new_w = round(src_w * scale)
             new_h = round(src_h * scale)
             resized = img.resize((new_w, new_h), RESAMPLE_LANCZOS)
-            bg_color = sample_paper_color(img)
+            bg_color = (255, 255, 255) if pure_white else sample_paper_color(img)
             canvas = Image.new("RGB", (target_w, target_h), bg_color)
             left = (target_w - new_w) // 2
             top = (target_h - new_h) // 2
             canvas.paste(resized, (left, top))
             mode_used = f"contain(bg={bg_color})"
+
+        # 二次纯白锁定，消除 LANCZOS 缩放后背景极微小的 ±1 振铃
+        if pure_white:
+            canvas, _ = whiten_paper_background(canvas, white_threshold=max(246, (white_threshold or 246)))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(
@@ -107,23 +155,34 @@ def export_kt(
     print(f"Input : {input_path} ({src_w}x{src_h}px)")
     print(f"Output: {output_path}")
     print(f"Print : {width_cm:g} x {height_cm:g} cm @ {dpi} DPI")
-    print(f"Pixels: {target_w} x {target_h} px ({mode_used}, ratio_diff={ratio_diff:.4%})")
+    print(f"Pixels: {target_w} x {target_h} px ({mode_used}{whiten_note}, ratio_diff={ratio_diff:.4%})")
     print(f"Format: RGB JPEG (quality={quality}, subsampling=0), {size_kb:.1f} KB")
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="导出手抄报为指定 KT 板尺寸与 DPI 的 JPG。")
+    parser = argparse.ArgumentParser(description="导出手抄报为指定 KT 板或纸张尺寸与 DPI 的印刷级 JPG。")
     parser.add_argument("input", type=Path, help="输入图片路径（PNG/JPG/WEBP 等）")
     parser.add_argument("output", type=Path, help="输出 JPG 路径")
     parser.add_argument("--width-cm", type=float, default=80.0, help="宽度（厘米），默认 80")
     parser.add_argument("--height-cm", type=float, default=60.0, help="高度（厘米），默认 60")
-    parser.add_argument("--dpi", type=int, default=72, help="分辨率 DPI，默认 72")
+    parser.add_argument("--dpi", type=int, default=72, help="分辨率 DPI，默认 72（A4/A3 纸质打印建议 300）")
     parser.add_argument("--quality", type=int, default=95, help="JPEG 质量（1-100），默认 95")
     parser.add_argument(
         "--fit",
         choices=("contain", "cover", "stretch"),
         default="contain",
-        help="当比例差异 > 1%% 时的适配方式，默认 contain（自动取纸色留白）",
+        help="当比例差异 > 1%% 时的适配方式，默认 contain（自动取纸色或纯白留白）",
+    )
+    parser.add_argument(
+        "--pure-white",
+        action="store_true",
+        help="家用/办公白纸打印机直打模式：色度保护型纸面纯白校准至 (255,255,255)，消除底灰与白边接缝",
+    )
+    parser.add_argument(
+        "--white-threshold",
+        type=int,
+        default=None,
+        help="可选：手动指定纯白提亮亮度阈值（0-255，默认按四角纸色自动计算）",
     )
     return parser.parse_args()
 
@@ -148,6 +207,8 @@ def main() -> int:
         dpi=args.dpi,
         quality=args.quality,
         fit=args.fit,
+        pure_white=args.pure_white,
+        white_threshold=args.white_threshold,
     )
     return 0
 
